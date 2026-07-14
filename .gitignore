@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.DS_Store
+
+# Raw/intermediate video sources — kept locally, too heavy for git history.
+# The final encoded website/public/bg.mp4 (tracked) is what the site serves.
+assets/videos/*.mp4
