@@ -1,6 +1,6 @@
 export const translations = {
   fr: {
-    nav: { parcours: "Parcours", competences: "Compétences", projets: "Projets", contact: "Contact" },
+    nav: { parcours: "Parcours", formation: "Formation", competences: "Compétences", projets: "Projets", contact: "Contact" },
     hero: {
       eyebrow: "Développeur Full Stack — .NET & Angular",
       title: "El Mehdi Jaouhar",
@@ -8,6 +8,7 @@ export const translations = {
         "Du cadrage technique au déploiement : modules applicatifs, API REST, bases de données SQL Server, et développement augmenté par l'IA. Disponible immédiatement.",
       cta1: "Me contacter",
       cta2: "Voir le parcours",
+      available: "Disponible",
     },
     chapters: {
       eyebrow: "Le parcours",
@@ -15,13 +16,7 @@ export const translations = {
         tag: "Chapitre 1 — Origines",
         period: "2016 — 2024",
         title: "Les fondations",
-        org1: "Technicien Spécialisé — Développement Informatique",
-        org1sub: "ISTA Hay Al Adarissa, Fès · 2016–2018",
-        org2: "Licence professionnelle — Génie Logiciel & Multimédia",
-        org2sub: "Faculté des Sciences de Fès · 2019–2020",
-        org3: "Master — Ingénierie Full Stack & Management Digital",
-        org3sub: "ENSA Fès · 2022–2024",
-        footnote: "En parallèle du Master : réceptionniste chez Cnexia (Bell Canada), temps plein, pour financer les études.",
+        teaser: "Technicien, licence, puis master — huit ans à construire les bases, un diplôme à la fois.",
       },
       levelup: {
         tag: "Chapitre 2 — Level Up",
@@ -40,6 +35,33 @@ export const translations = {
         title: "Disponible immédiatement.",
         text: "Une nouvelle mission, une nouvelle équipe — prêt à contribuer dès maintenant.",
       },
+    },
+    roadmap: {
+      eyebrow: "Formation",
+      title: "La feuille de route",
+      youAreHere: "Vous êtes ici",
+      steps: [
+        {
+          level: "Niveau 1",
+          period: "2016 – 2018",
+          title: "Technicien Spécialisé — Développement Informatique",
+          org: "ISTA Hay Al Adarissa, Fès",
+        },
+        {
+          level: "Niveau 2",
+          period: "2019 – 2020",
+          title: "Licence professionnelle — Génie Logiciel & Multimédia",
+          org: "Faculté des Sciences de Fès",
+        },
+        {
+          level: "Niveau 3",
+          period: "2022 – 2024",
+          title: "Master — Ingénierie Full Stack & Management Digital",
+          org: "ENSA Fès",
+          current: true,
+        },
+      ],
+      footnote: "En parallèle du Master : réceptionniste chez Cnexia (Bell Canada), temps plein, pour financer les études.",
     },
     skills: {
       eyebrow: "Compétences",
@@ -96,7 +118,7 @@ export const translations = {
   },
 
   en: {
-    nav: { parcours: "Journey", competences: "Skills", projets: "Projects", contact: "Contact" },
+    nav: { parcours: "Journey", formation: "Education", competences: "Skills", projets: "Projects", contact: "Contact" },
     hero: {
       eyebrow: "Full Stack Developer — .NET & Angular",
       title: "El Mehdi Jaouhar",
@@ -104,6 +126,7 @@ export const translations = {
         "From technical scoping to deployment: application modules, REST APIs, SQL Server databases, and AI-augmented development. Available immediately.",
       cta1: "Get in touch",
       cta2: "See the journey",
+      available: "Available",
     },
     chapters: {
       eyebrow: "The journey",
@@ -111,13 +134,7 @@ export const translations = {
         tag: "Chapter 1 — Origins",
         period: "2016 — 2024",
         title: "The foundations",
-        org1: "Specialized Technician — Computer Science Development",
-        org1sub: "ISTA Hay Al Adarissa, Fès · 2016–2018",
-        org2: "Professional Bachelor's — Software Engineering & Multimedia",
-        org2sub: "Faculty of Sciences of Fès · 2019–2020",
-        org3: "Master's — Full Stack Engineering & Digital Management",
-        org3sub: "ENSA Fès · 2022–2024",
-        footnote: "Alongside the Master's: full-time receptionist at Cnexia (Bell Canada), to fund studies.",
+        teaser: "Technician, bachelor's, then master's — eight years building the fundamentals, one degree at a time.",
       },
       levelup: {
         tag: "Chapter 2 — Level Up",
@@ -136,6 +153,33 @@ export const translations = {
         title: "Available immediately.",
         text: "A new mission, a new team — ready to contribute right away.",
       },
+    },
+    roadmap: {
+      eyebrow: "Education",
+      title: "The road so far",
+      youAreHere: "You are here",
+      steps: [
+        {
+          level: "Level 1",
+          period: "2016 – 2018",
+          title: "Specialized Technician — Computer Science Development",
+          org: "ISTA Hay Al Adarissa, Fès",
+        },
+        {
+          level: "Level 2",
+          period: "2019 – 2020",
+          title: "Professional Bachelor's — Software Engineering & Multimedia",
+          org: "Faculty of Sciences of Fès",
+        },
+        {
+          level: "Level 3",
+          period: "2022 – 2024",
+          title: "Master's — Full Stack Engineering & Digital Management",
+          org: "ENSA Fès",
+          current: true,
+        },
+      ],
+      footnote: "Alongside the Master's: full-time receptionist at Cnexia (Bell Canada), to fund studies.",
     },
     skills: {
       eyebrow: "Skills",
@@ -192,7 +236,7 @@ export const translations = {
   },
 
   es: {
-    nav: { parcours: "Trayectoria", competences: "Habilidades", projets: "Proyectos", contact: "Contacto" },
+    nav: { parcours: "Trayectoria", formation: "Formación", competences: "Habilidades", projets: "Proyectos", contact: "Contacto" },
     hero: {
       eyebrow: "Desarrollador Full Stack — .NET & Angular",
       title: "El Mehdi Jaouhar",
@@ -200,6 +244,7 @@ export const translations = {
         "Desde el análisis técnico hasta el despliegue: módulos de aplicación, APIs REST, bases de datos SQL Server y desarrollo aumentado con IA. Disponible de inmediato.",
       cta1: "Contactar",
       cta2: "Ver la trayectoria",
+      available: "Disponible",
     },
     chapters: {
       eyebrow: "La trayectoria",
@@ -207,13 +252,7 @@ export const translations = {
         tag: "Capítulo 1 — Orígenes",
         period: "2016 — 2024",
         title: "Los cimientos",
-        org1: "Técnico Especializado — Desarrollo Informático",
-        org1sub: "ISTA Hay Al Adarissa, Fez · 2016–2018",
-        org2: "Licenciatura profesional — Ingeniería de Software y Multimedia",
-        org2sub: "Facultad de Ciencias de Fez · 2019–2020",
-        org3: "Máster — Ingeniería Full Stack y Gestión Digital",
-        org3sub: "ENSA Fez · 2022–2024",
-        footnote: "En paralelo al Máster: recepcionista a tiempo completo en Cnexia (Bell Canada), para financiar los estudios.",
+        teaser: "Técnico, licenciatura y luego máster — ocho años construyendo las bases, un título a la vez.",
       },
       levelup: {
         tag: "Capítulo 2 — Subida de Nivel",
@@ -232,6 +271,33 @@ export const translations = {
         title: "Disponible de inmediato.",
         text: "Una nueva misión, un nuevo equipo — listo para contribuir desde ya.",
       },
+    },
+    roadmap: {
+      eyebrow: "Formación",
+      title: "El camino recorrido",
+      youAreHere: "Estás aquí",
+      steps: [
+        {
+          level: "Nivel 1",
+          period: "2016 – 2018",
+          title: "Técnico Especializado — Desarrollo Informático",
+          org: "ISTA Hay Al Adarissa, Fez",
+        },
+        {
+          level: "Nivel 2",
+          period: "2019 – 2020",
+          title: "Licenciatura profesional — Ingeniería de Software y Multimedia",
+          org: "Facultad de Ciencias de Fez",
+        },
+        {
+          level: "Nivel 3",
+          period: "2022 – 2024",
+          title: "Máster — Ingeniería Full Stack y Gestión Digital",
+          org: "ENSA Fez",
+          current: true,
+        },
+      ],
+      footnote: "En paralelo al Máster: recepcionista a tiempo completo en Cnexia (Bell Canada), para financiar los estudios.",
     },
     skills: {
       eyebrow: "Habilidades",
