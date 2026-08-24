@@ -1,29 +1,138 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./styles.css";
 import { setupMotion } from "./motion.js";
 import { useLanguage } from "./i18n/LanguageContext.jsx";
-import { languageNames } from "./i18n/translations.js";
+import { languageNames, projectEffort } from "./i18n/translations.js";
 import { projectImages } from "./data/projectImages.js";
-import { islandImages } from "./data/islandImages.js";
+
+const ROMAN = ["I", "II", "III", "IV", "V"];
+
+/* ---------- chrome ---------- */
+
+function Preloader() {
+  return (
+    <div className="loader" id="loader" aria-hidden="true">
+      <div className="loader__crystal">
+        <svg viewBox="0 0 64 64">
+          <path className="loader__facet" d="M32 4 50 26 32 60 14 26Z" />
+          <path className="loader__edge" d="M32 4 50 26 32 60 14 26Z" />
+          <path className="loader__edge loader__edge--thin" d="M32 4v56M14 26h36" />
+        </svg>
+      </div>
+      <div className="loader__inner">
+        <span className="loader__name">El Mehdi Jaouhar</span>
+        <span className="loader__count" id="loader-count">000</span>
+      </div>
+      <div className="loader__bar">
+        <span className="loader__fill" id="loader-fill" />
+      </div>
+    </div>
+  );
+}
+
+function Cursor() {
+  return (
+    <div className="cursor" aria-hidden="true">
+      <span className="cursor__dot" id="cursor-dot" />
+      <span className="cursor__ring" id="cursor-ring">
+        <span className="cursor__label" id="cursor-label" />
+      </span>
+    </div>
+  );
+}
+
+// Ambience is opt-in and only offered when the file is actually deployed —
+// a dead audio button is worse than no button at all.
+function SoundToggle() {
+  const { t } = useLanguage();
+  const [available, setAvailable] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const audioRef = useRef(null);
+
+  useEffect(() => {
+    let alive = true;
+    // The content-type check matters: an SPA fallback answers 200 with index.html
+    // for a missing file, which would otherwise show a button that plays nothing.
+    fetch("/ambient.mp3", { method: "HEAD" })
+      .then((r) => {
+        if (alive && r.ok && r.headers.get("content-type")?.startsWith("audio")) setAvailable(true);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+      audioRef.current?.pause();
+    };
+  }, []);
+
+  if (!available) return null;
+
+  const toggle = () => {
+    if (!audioRef.current) {
+      const audio = new Audio("/ambient.mp3");
+      audio.loop = true;
+      audio.volume = 0.28;
+      audioRef.current = audio;
+    }
+    if (playing) audioRef.current.pause();
+    else audioRef.current.play().catch(() => {});
+    setPlaying((v) => !v);
+  };
+
+  return (
+    <button
+      type="button"
+      className={`sound ${playing ? "is-playing" : ""}`}
+      onClick={toggle}
+      aria-pressed={playing}
+      aria-label={playing ? t.meta.soundOn : t.meta.soundOff}
+    >
+      {[0, 1, 2, 3].map((i) => (
+        <span className="sound__bar" key={i} />
+      ))}
+    </button>
+  );
+}
 
 function Nav() {
   const [isOpen, setIsOpen] = useState(false);
+  const navRef = useRef(null);
   const close = () => setIsOpen(false);
   const { lang, setLang, t } = useLanguage();
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
+    // motion.js auto-hides the bar on scroll-down; freeze that while the drawer is open
+    navRef.current?.classList.toggle("is-locked", isOpen);
+    if (isOpen) navRef.current?.classList.remove("is-hidden");
     return () => {
       document.body.style.overflow = "";
     };
   }, [isOpen]);
 
+  const langSwitch = (extraClass = "") => (
+    <div className={`nav__lang ${extraClass}`} role="group" aria-label="Language">
+      {Object.keys(languageNames).map((code) => (
+        <button
+          key={code}
+          type="button"
+          className={`lang-btn ${lang === code ? "is-active" : ""}`}
+          onClick={() => setLang(code)}
+          aria-current={lang === code ? "true" : undefined}
+        >
+          {languageNames[code]}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
-    <nav className="nav" id="site-nav">
-      <a className="nav__logo" href="#accueil" aria-label="El Mehdi Jaouhar" onClick={close}>
-        <span>EJ</span>
-        <span className="nav__logo-dot">/</span>
-        <span>DEV</span>
+    <nav className="nav" id="site-nav" ref={navRef} aria-label={t.meta.menu}>
+      <a className="nav__logo" href="#accueil" onClick={close} data-magnetic="0.2">
+        <svg className="nav__sigil" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 6 48 26 32 58 16 26Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M32 6v52M16 26h32" stroke="currentColor" strokeWidth="2" opacity=".45" />
+        </svg>
+        <span className="nav__wordmark">El Mehdi Jaouhar</span>
       </a>
 
       <div className={`nav__scrim ${isOpen ? "is-open" : ""}`} onClick={close} />
@@ -33,160 +142,168 @@ function Nav() {
         <li><a href="#competences" onClick={close}>{t.nav.competences}</a></li>
         <li><a href="#projets" onClick={close}>{t.nav.projets}</a></li>
         <li><a href="#contact" onClick={close}>{t.nav.contact}</a></li>
-        <li className="nav__lang-switch nav__lang-switch--mobile">
-          {Object.keys(languageNames).map((code) => (
-            <button
-              key={code}
-              type="button"
-              className={`lang-btn ${lang === code ? "is-active" : ""}`}
-              onClick={() => setLang(code)}
-            >
-              {languageNames[code]}
-            </button>
-          ))}
-        </li>
+        <li className="nav__lang-slot">{langSwitch("nav__lang--mobile")}</li>
       </ul>
 
       <div className="nav__right">
-        <div className="nav__lang-switch">
-          {Object.keys(languageNames).map((code) => (
-            <button
-              key={code}
-              type="button"
-              className={`lang-btn ${lang === code ? "is-active" : ""}`}
-              onClick={() => setLang(code)}
-            >
-              {languageNames[code]}
-            </button>
-          ))}
-        </div>
-
+        {langSwitch()}
         <button
           type="button"
           className="nav__toggle"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-label={isOpen ? t.meta.close : t.meta.menu}
           aria-expanded={isOpen}
           onClick={() => setIsOpen((v) => !v)}
         >
-          {isOpen ? (
-            <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round">
-              <line x1="5" y1="5" x2="19" y2="19" />
-              <line x1="19" y1="5" x2="5" y2="19" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round">
-              <line x1="4" y1="7" x2="20" y2="7" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="17" x2="20" y2="17" />
-            </svg>
-          )}
+          <span className={`nav__burger ${isOpen ? "is-open" : ""}`} aria-hidden="true">
+            <i />
+            <i />
+          </span>
         </button>
       </div>
     </nav>
   );
 }
 
+/* ---------- hero ---------- */
+
 function Hero() {
   const { t } = useLanguage();
   return (
-    <section id="accueil">
+    <section id="accueil" aria-labelledby="hero-title">
       <div className="hero__banner">
-        <span className="hero__badge">{t.hero.eyebrow}</span>
-        <h1 className="hero__title">
-          El Mehdi <em>Jaouhar</em>
+        <span className="hero__badge">
+          <i aria-hidden="true" />
+          {t.hero.eyebrow}
+        </span>
+
+        <h1 className="hero__title" id="hero-title">
+          <span className="hero__line">El Mehdi</span>
+          <span className="hero__line hero__line--accent">Jaouhar</span>
         </h1>
-        <div className="hero__meta">
-          <span className="hero__meta-item hero__meta-item--live">{t.hero.available}</span>
-          <span className="hero__meta-item">.NET · Angular</span>
-          <span className="hero__meta-item">SQL Server</span>
-          <span className="hero__meta-item">FR · EN · ES</span>
-        </div>
+
+        <div className="hero__rule" aria-hidden="true" />
+        <p className="hero__role">{t.hero.role}</p>
         <p className="hero__subtitle">{t.hero.subtitle}</p>
+
         <div className="hero__actions">
-          <a className="btn btn--play" href="#contact">
-            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-              <path d="M8 5v14l11-7z" fill="currentColor" />
-            </svg>
+          <a className="btn btn--crystal" href="#contact" data-magnetic="0.28">
             {t.hero.cta1}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" /></svg>
           </a>
-          <a className="btn btn--info" href="#formation">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 11v5M12 8h.01" strokeLinecap="round" />
-            </svg>
+          <a className="btn btn--ghost" href="#formation" data-magnetic="0.28">
             {t.hero.cta2}
           </a>
         </div>
       </div>
+
       <div className="scroll-cue">
-        <span>Scroll</span>
+        <span>{t.hero.scroll}</span>
         <span className="scroll-cue__line" />
       </div>
     </section>
   );
 }
 
+const MARQUEE_WORDS = [
+  "C# / .NET",
+  "Angular",
+  "SQL Server",
+  "Clean Architecture",
+  "Entity Framework",
+  "TypeScript",
+  "CQRS",
+  "REST API",
+  "AI-augmented dev",
+  "PostgreSQL",
+];
+
+// Infinite ticker: the word list is rendered twice so a -50% shift loops
+// seamlessly. Speed and direction follow scroll velocity (see setupMarquee).
+function Marquee() {
+  return (
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee__track" id="marquee-track">
+        {["a", "b"].map((copy) => (
+          <span className="marquee__row" key={copy}>
+            {MARQUEE_WORDS.map((w) => (
+              <span className="marquee__item" key={w}>
+                {w}
+                <i className="marquee__sep">◆</i>
+              </span>
+            ))}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- journey ---------- */
+
 function Roadmap() {
   const { t } = useLanguage();
   const r = t.roadmap;
   return (
-    <section id="formation" className="section section--tint">
+    <section id="formation" className="section" aria-labelledby="formation-title">
       <div className="section__inner">
         <span className="eyebrow">{r.eyebrow}</span>
-        <h2 className="section-title">{r.title}</h2>
-        <div className="roadmap">
-          <div className="roadmap__line" aria-hidden="true" />
-          {r.steps.map((s, i) => (
-            <div className={`roadmap__node ${s.current ? "is-current" : ""}`} key={s.title}>
-              <div className="roadmap__marker">
-                <span className="roadmap__marker-index">{i + 1}</span>
-                {s.current && <span className="roadmap__marker-pulse" aria-hidden="true" />}
-              </div>
-              <div className="roadmap__card">
-                <span className="roadmap__level">
+        <h2 className="section-title" id="formation-title">{r.title}</h2>
+
+        <div className="road">
+          <span className="road__line" aria-hidden="true" />
+          <ol className="road__list">
+          {r.steps.map((s) => (
+            <li className={`road__node ${s.current ? "is-current" : ""}`} key={s.title}>
+              <span className="road__marker" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2 21 10 12 22 3 10Z" />
+                </svg>
+                {s.current && <span className="road__pulse" />}
+              </span>
+              <div className="pane road__card">
+                <span className="road__level">
                   {s.level}
-                  {s.current && <span className="roadmap__here"> · {r.youAreHere}</span>}
+                  {s.current && <em className="road__here"> · {r.youAreHere}</em>}
                 </span>
-                <span className="roadmap__period">{s.period}</span>
-                <h3 className="roadmap__title">{s.title}</h3>
-                <span className="roadmap__org">{s.org}</span>
+                <span className="road__period">{s.period}</span>
+                <h3 className="road__title">{s.title}</h3>
+                <span className="road__org">{s.org}</span>
               </div>
-            </div>
+            </li>
           ))}
+          </ol>
         </div>
-        <p className="skills__footnote">{r.footnote}</p>
+
+        <p className="footnote" data-reveal>{r.footnote}</p>
       </div>
     </section>
   );
 }
 
+/* ---------- skills ---------- */
+
 const SKILL_ICONS = [
-  // Back-end — server
-  <svg key="server" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+  <svg key="server" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
     <rect x="3" y="4" width="18" height="6" rx="1.5" />
     <rect x="3" y="14" width="18" height="6" rx="1.5" />
     <circle cx="7" cy="7" r="0.8" fill="currentColor" stroke="none" />
     <circle cx="7" cy="17" r="0.8" fill="currentColor" stroke="none" />
   </svg>,
-  // Front-end — code brackets
-  <svg key="code" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+  <svg key="code" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
     <path d="M8 5 3 12l5 7" strokeLinecap="round" strokeLinejoin="round" />
     <path d="M16 5l5 7-5 7" strokeLinecap="round" strokeLinejoin="round" />
   </svg>,
-  // Databases — cylinder
-  <svg key="db" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+  <svg key="db" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
     <ellipse cx="12" cy="6" rx="7.5" ry="3" />
     <path d="M4.5 6v12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6" />
     <path d="M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3" />
   </svg>,
-  // AI — spark
-  <svg key="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+  <svg key="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
     <path d="M12 3v4M12 17v4M3 12h4M17 12h4" strokeLinecap="round" />
     <path d="M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" strokeLinecap="round" />
     <circle cx="12" cy="12" r="2.6" />
   </svg>,
-  // Tools — wrench
-  <svg key="tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+  <svg key="tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
     <path
       d="M14.7 6.3a4 4 0 0 0-5.4 4.6L4 16.2V20h3.8l5.3-5.3a4 4 0 0 0 4.6-5.4l-2.6 2.6-2-2 2.6-2.6z"
       strokeLinecap="round"
@@ -195,146 +312,202 @@ const SKILL_ICONS = [
   </svg>,
 ];
 
-const QUEST_RANKS = ["S", "A", "B"];
-
-// Decorative floating-island base (grass cap + rock underside), drawn in SVG so
-// no art needs generating. Solid fills only — no <defs> ids to collide across the
-// three instances.
-const ISLAND_BASE = (
-  <svg className="isle__rock" viewBox="0 0 240 150" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <path d="M24 36c40 20 152 20 192 0l-64 96c-18 22-46 20-62-2L24 36Z" fill="#7a5c40" />
-    <path d="M24 36c40 20 152 20 192 0l-30 44c-30 14-100 14-132-2L24 36Z" fill="#8a6a48" />
-    <ellipse cx="120" cy="36" rx="98" ry="24" fill="#7cb85c" />
-    <ellipse cx="120" cy="31" rx="92" ry="17" fill="#9bd472" />
-    <circle cx="70" cy="78" r="3.5" fill="#6b4f38" />
-    <circle cx="172" cy="72" r="3" fill="#6b4f38" />
-  </svg>
-);
-
 function Skills() {
   const { t } = useLanguage();
-  const categories = t.skills.categories;
   return (
-    <section id="competences" className="section section--solid">
+    <section id="competences" className="section" aria-labelledby="competences-title">
       <div className="section__inner">
         <span className="eyebrow">{t.skills.eyebrow}</span>
-        <h2 className="section-title">{t.skills.title}</h2>
-        <div className="skilltree">
-          {categories.map((cat, i) => (
-            <div className="constellation" key={cat.name}>
-              <div className="constellation__core">
-                <span className="constellation__coreSphere">
-                  {SKILL_ICONS[i % SKILL_ICONS.length]}
-                </span>
-                <span className="constellation__name">{cat.name}</span>
+        <h2 className="section-title" id="competences-title">{t.skills.title}</h2>
+
+        <div className="grimoire">
+          {t.skills.categories.map((cat, i) => (
+            <div className="branch" key={cat.name}>
+              <div className="branch__core">
+                <span className="branch__sigil">{SKILL_ICONS[i % SKILL_ICONS.length]}</span>
+                <span className="branch__name">{cat.name}</span>
               </div>
-              <div className="constellation__branch">
+              <ul className="branch__list">
                 {cat.items.map((item) => (
-                  <div className="orb" key={item}>
-                    <span className="orb__sphere" aria-hidden="true" />
+                  <li className="orb" key={item}>
+                    <span className="orb__gem" aria-hidden="true" />
                     <span className="orb__label">{item}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
-        <p className="skills__footnote">{t.skills.certifications}</p>
-        <p className="skills__footnote">{t.skills.languages}</p>
+
+        <p className="footnote" data-reveal>{t.skills.certifications}</p>
+        <p className="footnote" data-reveal>{t.skills.languages}</p>
       </div>
     </section>
   );
 }
 
-function Projects() {
-  const { t } = useLanguage();
+/* ---------- projects — pinned horizontal chapter select ---------- */
+
+const CRYSTAL_SIGIL = (
+  <svg className="quest__sigil" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M100 18 168 82 100 182 32 82Z" fill="rgba(111,227,255,0.05)" />
+    <path d="M100 18 168 82 100 182 32 82Z" fill="none" stroke="rgba(111,227,255,0.5)" strokeWidth="1.5" strokeLinejoin="round" />
+    <path d="M100 18v164M32 82h136M100 18 68 82l32 100M100 18l32 64-32 100" fill="none" stroke="rgba(111,227,255,0.28)" strokeWidth="1" />
+    <circle cx="100" cy="82" r="4" fill="#e6c489" />
+  </svg>
+);
+
+function Quest({ item, index, labels, axes, chapterWord }) {
+  const cover = projectImages[item.name];
+  const effort = projectEffort[item.name] || [];
+  const brief = [
+    [labels.context, item.context],
+    [labels.challenge, item.challenge],
+    [labels.solution, item.solution],
+    [labels.result, item.result],
+  ];
+
   return (
-    <section id="projets" className="section">
-      <div className="section__inner">
-        <span className="eyebrow">{t.projects.eyebrow}</span>
-        <h2 className="section-title">{t.projects.title}</h2>
-        <div className="isles">
-          {t.projects.items.map((p, i) => {
-            const image = projectImages[p.name];
-            const rank = QUEST_RANKS[i % QUEST_RANKS.length];
-            const Tag = p.url ? "a" : "div";
-            const linkProps = p.url ? { href: p.url, target: "_blank", rel: "noreferrer" } : {};
-            return (
-              <Tag className={`isle isle--${i} ${p.url ? "isle--link" : ""}`} key={p.name} {...linkProps}>
-                <div className="isle__float">
-                  <span className={`isle__rank isle__rank--${rank.toLowerCase()}`}>{rank}</span>
-                  <div className="isle__billboard">
-                    {image ? (
-                      <img src={image} alt={`${p.name} — aperçu`} loading="lazy" />
-                    ) : (
-                      <span className="isle__placeholder">{p.name}</span>
-                    )}
-                    <span className="isle__frame" aria-hidden="true" />
-                  </div>
-                  {islandImages[p.name] ? (
-                    <img
-                      className="isle__rock isle__rock--img"
-                      src={islandImages[p.name]}
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                    />
-                  ) : (
-                    ISLAND_BASE
-                  )}
-                  <div className="isle__plate">
-                    <h3 className="isle__name">
-                      {p.name}
-                      {p.url && <span className="isle__go" aria-hidden="true"> ↗</span>}
-                    </h3>
-                    <span className="isle__tagline">{p.tagline}</span>
-                  </div>
-                  <div className="isle__panel">
-                    <p className="isle__desc">{p.desc}</p>
-                    <div className="isle__stack">
-                      {p.stack.map((s) => (
-                        <span className="isle__chip" key={s}>{s}</span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <span className="isle__shadow" aria-hidden="true" />
-              </Tag>
-            );
-          })}
+    <article className="quest" data-quest={index}>
+      <div className="quest__visual">
+        <span className="quest__numeral" aria-hidden="true">{ROMAN[index]}</span>
+        <figure className="quest__screen">
+          {cover ? (
+            <img src={cover} alt={`${item.name} — aperçu de l'interface`} loading="lazy" decoding="async" />
+          ) : (
+            <span className="quest__empty">{CRYSTAL_SIGIL}</span>
+          )}
+          <span className="quest__frame" aria-hidden="true" />
+        </figure>
+        <ul className="quest__metrics">
+          {item.metrics.map((m) => (
+            <li key={m.label}>
+              <b>{m.value}</b>
+              <span>{m.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="quest__body">
+        <span className="quest__chapter">
+          {chapterWord} {ROMAN[index]} — {item.type} · {item.year}
+        </span>
+        <h3 className="quest__name">{item.name}</h3>
+        <p className="quest__tagline">{item.tagline}</p>
+
+        <dl className="quest__brief">
+          {brief.map(([label, text]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="quest__effort">
+          <span className="quest__effort-label">{labels.effort}</span>
+          {axes.map((axis, i) => (
+            <div className="gauge" key={axis}>
+              <span className="gauge__name">{axis}</span>
+              <span className="gauge__track">
+                <span className="gauge__fill" style={{ "--to": `${effort[i] ?? 0}%` }} />
+              </span>
+            </div>
+          ))}
         </div>
+
+        <ul className="quest__stack">
+          {item.stack.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+
+        {item.url ? (
+          <a
+            className="btn btn--crystal btn--sm"
+            href={item.url}
+            target="_blank"
+            rel="noreferrer"
+            data-cursor-label="VIEW"
+          >
+            {labels.visit}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+          </a>
+        ) : (
+          <span className="quest__private">{labels.private}</span>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function Quests() {
+  const { t } = useLanguage();
+  const p = t.projects;
+  return (
+    <section id="projets" className="quests" aria-labelledby="projets-title">
+      <div className="section__inner quests__intro">
+        <span className="eyebrow">{p.eyebrow}</span>
+        <h2 className="section-title" id="projets-title">{p.title}</h2>
+        <span className="quests__hint" data-reveal>{p.hint}</span>
+      </div>
+
+      <div className="quests__viewport" id="quests-viewport">
+        <div className="quests__track" id="quests-track">
+          {p.items.map((item, i) => (
+            <Quest
+              key={item.name}
+              item={item}
+              index={i}
+              labels={p.labels}
+              axes={p.effortAxes}
+              chapterWord={p.chapter}
+            />
+          ))}
+        </div>
+
+        <ol className="quests__rail" aria-hidden="true">
+          {p.items.map((item, i) => (
+            <li className="quests__pip" key={item.name} data-pip={i}>
+              <span>{ROMAN[i]}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
 }
+
+/* ---------- contact ---------- */
 
 function Contact() {
   const { t } = useLanguage();
   return (
-    <section id="contact" className="section section--solid">
+    <section id="contact" className="section" aria-labelledby="contact-title">
       <div className="section__inner">
         <span className="eyebrow">{t.contact.eyebrow}</span>
-        <h2 className="section-title">{t.contact.title}</h2>
-        <p className="section-lead">{t.contact.subtitle}</p>
+        <h2 className="section-title section-title--xl" id="contact-title">{t.contact.title}</h2>
+        <p className="section-lead" data-reveal>{t.contact.subtitle}</p>
+
         <div className="contact__grid">
-          <a className="contact-card" href="mailto:elmehdijaouhar@gmail.com">
-            <div className="contact-card__label">{t.contact.email}</div>
-            <div className="contact-card__value">elmehdijaouhar@gmail.com</div>
+          <a className="pane contact-card" href="mailto:elmehdijaouhar@gmail.com">
+            <span className="contact-card__label">{t.contact.email}</span>
+            <span className="contact-card__value">elmehdijaouhar@gmail.com</span>
           </a>
-          <a className="contact-card" href="tel:+212663448449">
-            <div className="contact-card__label">{t.contact.phone}</div>
-            <div className="contact-card__value">+212 663 448 449</div>
+          <a className="pane contact-card" href="tel:+212663448449">
+            <span className="contact-card__label">{t.contact.phone}</span>
+            <span className="contact-card__value">+212 663 448 449</span>
           </a>
-          <div className="contact-card">
-            <div className="contact-card__label">{t.contact.location}</div>
-            <div className="contact-card__value">{t.contact.locationValue}</div>
+          <div className="pane contact-card">
+            <span className="contact-card__label">{t.contact.location}</span>
+            <span className="contact-card__value">{t.contact.locationValue}</span>
           </div>
-          <div className="contact-card">
-            <div className="contact-card__label">{t.contact.links}</div>
-            <div className="contact-card__value contact-card__links">
+          <div className="pane contact-card">
+            <span className="contact-card__label">{t.contact.links}</span>
+            <span className="contact-card__value contact-card__links">
               <a href="https://linkedin.com/in/elmehdijaouhar" target="_blank" rel="noreferrer">LinkedIn</a>
-              <a href="https://github.com/elmehdijaouhar" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
+            </span>
           </div>
         </div>
       </div>
@@ -346,7 +519,7 @@ function Footer() {
   const { t } = useLanguage();
   return (
     <footer className="footer">
-      <div className="footer__top">
+      <div className="footer__inner">
         <div className="footer__logo">El Mehdi Jaouhar</div>
         <span className="footer__tagline">{t.footer.text}</span>
       </div>
@@ -357,36 +530,48 @@ function Footer() {
   );
 }
 
+/* ---------- app ---------- */
+
 function App() {
-  useEffect(() => {
-    const cleanup = setupMotion();
-    return cleanup;
-  }, []);
+  const { lang, t } = useLanguage();
+
+  // Re-run on language change: the keyed subtree below remounts, so every
+  // SplitText/ScrollTrigger built on the old text has to be rebuilt.
+  useEffect(() => setupMotion(), [lang]);
 
   return (
     <>
-      <video
-        id="bgv"
-        className="bg-video"
-        src="/bg.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        poster="/img/hero-islands.jpg"
-      />
-      <div className="bg-poster" aria-hidden="true" />
-      <div className="bg-tint" aria-hidden="true" />
+      <Preloader />
+      <Cursor />
+      <span className="scroll-progress" id="scroll-progress" aria-hidden="true" />
 
-      <Nav />
+      <div className="bg" aria-hidden="true">
+        <video
+          id="bgv"
+          className="bg__video"
+          muted
+          loop
+          playsInline
+          preload="none"
+          poster="/img/hero-islands.jpg"
+        />
+        <div className="bg__veil" />
+        <div className="bg__grain" />
+      </div>
 
-      <div className="page">
-        <Hero />
-        <Roadmap />
-        <Skills />
-        <Projects />
-        <Contact />
+      <div key={lang}>
+        <a className="skip-link" href="#main">{t.meta.skip}</a>
+        <Nav />
+        <SoundToggle />
+
+        <main className="page" id="main" tabIndex={-1}>
+          <Hero />
+          <Marquee />
+          <Roadmap />
+          <Skills />
+          <Quests />
+          <Contact />
+        </main>
         <Footer />
       </div>
     </>

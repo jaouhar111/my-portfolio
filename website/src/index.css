@@ -1,20 +1,46 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap");
+/* ==========================================================================
+   Design tokens — "Crystal Archive" direction.
+
+   One art direction, borrowed from the Final Fantasy visual language:
+   a deep void-blue ground, engraved Trajan-style display type, crystal cyan
+   as the active/energy colour, aged gold as the ceremonial one, and a single
+   recurring surface — the translucent menu window (.pane).
+   ========================================================================== */
 
 :root {
-  --bg: #ffffff;
-  --bg-2: #f6f7fb;
-  --surface: #ffffff;
-  --surface-soft: rgba(255, 255, 255, 0.86);
-  --ink: #10182b;
-  --muted: #5c6478;
-  --accent: #5b4fe9;
-  --accent-2: #00d4ff;
-  --line: #e6e6ea;
-  --font: "Inter", system-ui, sans-serif;
-  --font-head: "Fraunces", Georgia, serif;
-  --container: 1160px;
+  /* ground */
+  --bg: #05060d;
+  --bg-2: #080b16;
+  --bg-3: #0d1120;
 
-  color-scheme: light only;
+  /* the FF menu window */
+  --pane: linear-gradient(160deg, rgba(28, 40, 78, 0.72) 0%, rgba(9, 13, 28, 0.82) 100%);
+  --pane-border: rgba(140, 190, 255, 0.28);
+  --pane-glow: 0 0 0 1px rgba(140, 190, 255, 0.06), 0 18px 60px rgba(0, 0, 0, 0.55);
+
+  /* ink */
+  --ink: #eaf0ff;
+  --ink-dim: #b9c4e0;
+  --muted: #7d89ab;
+
+  /* energy */
+  --crystal: #6fe3ff;
+  --crystal-deep: #2a9fd6;
+  --gold: #e6c489;
+  --gold-deep: #b3894a;
+  --ether: #9d86ff;
+
+  --line: rgba(160, 190, 240, 0.14);
+  --line-strong: rgba(160, 190, 240, 0.3);
+
+  --font: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  --container: 1240px;
+  --nav-h: 72px;
+
+  color-scheme: dark;
 }
 
 * {
@@ -31,7 +57,10 @@ body {
   color: var(--ink);
   font-family: var(--font);
   font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
@@ -39,21 +68,16 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-head);
+  font-family: var(--font-display);
   font-weight: 500;
   color: var(--ink);
   margin: 0;
-}
-
-em {
-  font-style: italic;
-  color: var(--accent);
+  line-height: 1.12;
 }
 
 p {
   margin: 0;
-  color: var(--ink);
-  line-height: 1.6;
+  color: var(--ink-dim);
 }
 
 a {
@@ -63,6 +87,57 @@ a {
 
 button {
   font-family: var(--font);
+  color: inherit;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(111, 227, 255, 0.28);
+  color: #fff;
+}
+
+/* Visible focus for keyboard users everywhere — the custom cursor hides the
+   native one, so this is the only affordance a keyboard user gets. */
+:focus-visible {
+  outline: 2px solid var(--crystal);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -110%);
+  z-index: 400;
+  padding: 0.75rem 1.4rem;
+  background: var(--crystal);
+  color: #04121a;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 0 0 8px 8px;
+  transition: transform 0.25s ease;
+}
+
+.skip-link:focus {
+  transform: translate(-50%, 0);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 #root {

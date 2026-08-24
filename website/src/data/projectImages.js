@@ -1,9 +1,10 @@
-// Screenshot/preview image per project, keyed by project name (same across all
-// languages, so kept out of translations.js instead of duplicated 3x). Fill in
-// once real screenshots/Vercel deploy images are available; falls back to a
-// generated gradient placeholder in the UI when empty.
+// Cover screenshot per project, keyed by project name (identical across the
+// three languages, so kept out of translations.js). A missing entry falls back
+// to the engraved crystal sigil in the UI — an intentional state, not a hole.
 export const projectImages = {
-  TourVente: "",
-  DentalCare: "/img/dentalcare-cover.jpg",
-  "Fides Project": "/img/fidesproject-cover.jpg",
+  "PADDOCK///CO": "/img/paddockco-cover.webp",
+  "Sin'Ka": "/img/sinka-cover.webp",
+  DentalCare: "/img/dentalcare-cover.webp",
+  "Fides Project": "/img/fidesproject-cover.webp",
+  Bobine: "/img/bobine-cover.webp",
 };

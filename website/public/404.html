@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — El Mehdi Jaouhar</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital@1&family=Inter:wght@400;500&display=swap"
+    />
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100svh; display: grid; place-items: center;
+        background: radial-gradient(120% 90% at 50% 0%, #101a34 0%, #05060d 62%);
+        color: #eaf0ff; font-family: "Inter", system-ui, sans-serif; text-align: center;
+        padding: 2rem; overflow: hidden;
+      }
+      .wrap { max-width: 34rem; position: relative; z-index: 1; }
+      .shard { width: 96px; height: 96px; margin: 0 auto 2rem; display: block; animation: float 5s ease-in-out infinite; }
+      @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg);} 50% { transform: translateY(-14px) rotate(4deg);} }
+      h1 {
+        font-family: "Cinzel", Georgia, serif; font-weight: 600; margin: 0;
+        font-size: clamp(4rem, 18vw, 9rem); line-height: 1; letter-spacing: 0.04em;
+        background: linear-gradient(180deg, #eaf0ff, #6fe3ff);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      p.lead { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
+        font-size: clamp(1.1rem, 3vw, 1.5rem); color: #b9c4e0; margin: 1rem 0 0; }
+      p.sub { font-size: 0.9rem; color: #7d89ab; margin: 0.6rem 0 2.2rem; }
+      a.back {
+        display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.7rem;
+        border: 1px solid rgba(140,190,255,.32); border-radius: 2px; color: #eaf0ff;
+        text-decoration: none; font-size: .82rem; font-weight: 600;
+        letter-spacing: .16em; text-transform: uppercase;
+        background: linear-gradient(160deg, rgba(28,40,78,.72), rgba(9,13,28,.82));
+        transition: border-color .3s ease, color .3s ease, background .3s ease;
+      }
+      a.back:hover { border-color: #6fe3ff; color: #6fe3ff; }
+      @media (prefers-reduced-motion: reduce) { .shard { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <svg class="shard" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 4 50 26 32 60 14 26Z" fill="#0f2a3d" />
+        <path d="M32 4 50 26 32 60 14 26Z" fill="none" stroke="#6fe3ff" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M32 4v56M14 26h36" stroke="#6fe3ff" stroke-width="1" opacity=".5" />
+        <circle cx="32" cy="26" r="2.4" fill="#e6c489" />
+      </svg>
+      <h1>404</h1>
+      <p class="lead">Ce chemin ne mène nulle part.</p>
+      <p class="sub">The path you seek does not exist. · Este camino no existe.</p>
+      <a class="back" href="/">Retour au début</a>
+    </div>
+  </body>
+</html>

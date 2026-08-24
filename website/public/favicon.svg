@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#5B4FE9"/>
-  <text x="32" y="43" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#FFFFFF" text-anchor="middle">EJ</text>
+  <rect width="64" height="64" rx="14" fill="#05060d"/>
+  <path d="M32 8 46 26 32 56 18 26Z" fill="#0f2a3d"/>
+  <path d="M32 8 46 26 32 56 18 26Z" fill="none" stroke="#6fe3ff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 8 32 56M18 26h28" stroke="#6fe3ff" stroke-width="1.2" opacity=".55"/>
+  <path d="M32 8 46 26 32 33Z" fill="#6fe3ff" opacity=".35"/>
+  <circle cx="32" cy="26" r="2.4" fill="#e6c489"/>
 </svg>
