@@ -1,41 +1,37 @@
 /* ==========================================================================
-   Design tokens — "Crystal Archive" direction.
-
-   One art direction, borrowed from the Final Fantasy visual language:
-   a deep void-blue ground, engraved Trajan-style display type, crystal cyan
-   as the active/energy colour, aged gold as the ceremonial one, and a single
-   recurring surface — the translucent menu window (.pane).
+   Design tokens — "Silver Arrow" direction: black and silver bodywork, one
+   green flow line as the active colour, condensed italic racing type.
    ========================================================================== */
 
 :root {
   /* ground */
-  --bg: #05060d;
-  --bg-2: #080b16;
-  --bg-3: #0d1120;
+  --bg: #060708;
+  --bg-2: #0b0d0e;
+  --bg-3: #121517;
 
-  /* the FF menu window */
-  --pane: linear-gradient(160deg, rgba(28, 40, 78, 0.72) 0%, rgba(9, 13, 28, 0.82) 100%);
-  --pane-border: rgba(140, 190, 255, 0.28);
-  --pane-glow: 0 0 0 1px rgba(140, 190, 255, 0.06), 0 18px 60px rgba(0, 0, 0, 0.55);
+  /* carbon panel */
+  --pane: linear-gradient(160deg, rgba(34, 39, 42, 0.72) 0%, rgba(14, 16, 18, 0.82) 100%);
+  --pane-border: rgba(190, 205, 210, 0.28);
+  --pane-glow: 0 0 0 1px rgba(190, 205, 210, 0.06), 0 18px 60px rgba(0, 0, 0, 0.55);
 
   /* ink */
-  --ink: #eaf0ff;
-  --ink-dim: #b9c4e0;
-  --muted: #7d89ab;
+  --ink: #f2f5f6;
+  --ink-dim: #bcc5c9;
+  --muted: #8b969b;
 
   /* energy */
-  --crystal: #6fe3ff;
-  --crystal-deep: #2a9fd6;
-  --gold: #e6c489;
-  --gold-deep: #b3894a;
-  --ether: #9d86ff;
+  --crystal: #00d2be;
+  --crystal-deep: #00857a;
+  --gold: #c8d0d4;
+  --gold-deep: #7f8a90;
+  --red: #e10600;
 
-  --line: rgba(160, 190, 240, 0.14);
-  --line-strong: rgba(160, 190, 240, 0.3);
+  --line: rgba(190, 205, 210, 0.14);
+  --line-strong: rgba(190, 205, 210, 0.3);
 
-  --font: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font: "Barlow", system-ui, -apple-system, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-serif: "Barlow", system-ui, sans-serif;
 
   --container: 1240px;
   --nav-h: 72px;
@@ -69,7 +65,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   color: var(--ink);
   margin: 0;
   line-height: 1.12;
@@ -96,7 +92,7 @@ video {
 }
 
 ::selection {
-  background: rgba(111, 227, 255, 0.28);
+  background: rgba(0, 210, 190, 0.28);
   color: #fff;
 }
 
@@ -116,7 +112,7 @@ video {
   z-index: 400;
   padding: 0.75rem 1.4rem;
   background: var(--crystal);
-  color: #04121a;
+  color: #001a17;
   font-size: 0.85rem;
   font-weight: 600;
   border-radius: 0 0 8px 8px;

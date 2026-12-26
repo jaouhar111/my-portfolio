@@ -1,23 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import "./styles.css";
+import "./race.css";
 import { setupMotion } from "./motion.js";
 import { useLanguage } from "./i18n/LanguageContext.jsx";
 import { languageNames, projectEffort } from "./i18n/translations.js";
 import { projectImages } from "./data/projectImages.js";
+import { contactPhoto, livery, pilotImages } from "./data/livery.js";
+import { HelmetReveal } from "./components/HelmetReveal.jsx";
+import { Circuit } from "./components/Circuit.jsx";
 
-const ROMAN = ["I", "II", "III", "IV", "V"];
+const round = (index) => String(index + 1).padStart(2, "0");
 
 /* ---------- chrome ---------- */
 
 function Preloader() {
   return (
     <div className="loader" id="loader" aria-hidden="true">
-      <div className="loader__crystal">
-        <svg viewBox="0 0 64 64">
-          <path className="loader__facet" d="M32 4 50 26 32 60 14 26Z" />
-          <path className="loader__edge" d="M32 4 50 26 32 60 14 26Z" />
-          <path className="loader__edge loader__edge--thin" d="M32 4v56M14 26h36" />
-        </svg>
+      <div className="loader__lights">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <span className="loader__light" key={i} />
+        ))}
       </div>
       <div className="loader__inner">
         <span className="loader__name">El Mehdi Jaouhar</span>
@@ -128,10 +130,7 @@ function Nav() {
   return (
     <nav className="nav" id="site-nav" ref={navRef} aria-label={t.meta.menu}>
       <a className="nav__logo" href="#accueil" onClick={close} data-magnetic="0.2">
-        <svg className="nav__sigil" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M32 6 48 26 32 58 16 26Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
-          <path d="M32 6v52M16 26h32" stroke="currentColor" strokeWidth="2" opacity=".45" />
-        </svg>
+        <span className="nav__number" aria-hidden="true">{livery.number}</span>
         <span className="nav__wordmark">El Mehdi Jaouhar</span>
       </a>
 
@@ -166,25 +165,48 @@ function Nav() {
 
 /* ---------- hero ---------- */
 
+function LocalTime({ label }) {
+  const { lang } = useLanguage();
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 10000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <div className="hero__clock">
+      <span>{label}</span>
+      <b>
+        {now.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Africa/Casablanca" })}
+      </b>
+    </div>
+  );
+}
+
 function Hero() {
   const { t } = useLanguage();
   return (
-    <section id="accueil" aria-labelledby="hero-title">
+    <section id="accueil" className="hero" aria-labelledby="hero-title">
+      <span className="hero__ghost" aria-hidden="true">{livery.number}</span>
+
+      <h1 className="hero__title" id="hero-title">
+        <span className="hero__line hero__line--first">El Mehdi</span>
+        <span className="hero__line">Jaouhar</span>
+      </h1>
+
+      <div className="hero__figure">
+        <HelmetReveal face={pilotImages.face} helmet={pilotImages.helmet} alt={t.hero.portrait} />
+      </div>
+
       <div className="hero__banner">
         <span className="hero__badge">
           <i aria-hidden="true" />
           {t.hero.eyebrow}
         </span>
-
-        <h1 className="hero__title" id="hero-title">
-          <span className="hero__line">El Mehdi</span>
-          <span className="hero__line hero__line--accent">Jaouhar</span>
-        </h1>
-
-        <div className="hero__rule" aria-hidden="true" />
         <p className="hero__role">{t.hero.role}</p>
+        <div className="hero__rule" aria-hidden="true" />
         <p className="hero__subtitle">{t.hero.subtitle}</p>
-
         <div className="hero__actions">
           <a className="btn btn--crystal" href="#contact" data-magnetic="0.28">
             {t.hero.cta1}
@@ -196,10 +218,26 @@ function Hero() {
         </div>
       </div>
 
-      <div className="scroll-cue">
-        <span>{t.hero.scroll}</span>
-        <span className="scroll-cue__line" />
-      </div>
+      <aside className="hero__panel">
+        {livery.team && (
+          <p className="hero__team">
+            {livery.team} <b>{livery.season}</b>
+          </p>
+        )}
+        {livery.logos.length > 0 && (
+          <div className="hero__logos">
+            {livery.logos.map((logo) => (
+              <img src={logo.src} alt={logo.alt} key={logo.src} />
+            ))}
+          </div>
+        )}
+        <ol className="hero__specs">
+          {t.skills.categories.map((cat, i) => (
+            <li key={cat.name} style={{ "--i": i }}>{cat.name}</li>
+          ))}
+        </ol>
+        <LocalTime label={t.contact.locationValue} />
+      </aside>
     </section>
   );
 }
@@ -228,7 +266,7 @@ function Marquee() {
             {MARQUEE_WORDS.map((w) => (
               <span className="marquee__item" key={w}>
                 {w}
-                <i className="marquee__sep">◆</i>
+                <i className="marquee__sep" />
               </span>
             ))}
           </span>
@@ -249,15 +287,15 @@ function Roadmap() {
         <span className="eyebrow">{r.eyebrow}</span>
         <h2 className="section-title" id="formation-title">{r.title}</h2>
 
+        <div className="circuit">
+        <Circuit count={r.steps.length} />
         <div className="road">
           <span className="road__line" aria-hidden="true" />
           <ol className="road__list">
-          {r.steps.map((s) => (
+          {r.steps.map((s, i) => (
             <li className={`road__node ${s.current ? "is-current" : ""}`} key={s.title}>
               <span className="road__marker" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 2 21 10 12 22 3 10Z" />
-                </svg>
+                <span className="road__turn">{i + 1}</span>
                 {s.current && <span className="road__pulse" />}
               </span>
               <div className="pane road__card">
@@ -272,6 +310,7 @@ function Roadmap() {
             </li>
           ))}
           </ol>
+        </div>
         </div>
 
         <p className="footnote" data-reveal>{r.footnote}</p>
@@ -320,6 +359,12 @@ function Skills() {
         <span className="eyebrow">{t.skills.eyebrow}</span>
         <h2 className="section-title" id="competences-title">{t.skills.title}</h2>
 
+        <svg className="telemetry" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+          <path className="telemetry__grid" d="M0 30H1200M0 60H1200M0 90H1200M240 0V120M480 0V120M720 0V120M960 0V120" />
+          <path className="telemetry__ghost" pathLength="1" d="M0 78 90 40 170 34 200 98 262 92 340 44 430 30 470 88 530 96 610 50 690 38 730 104 800 90 880 42 980 26 1020 80 1090 70 1200 32" />
+          <path className="telemetry__trace" pathLength="1" d="M0 86 80 34 178 22 204 104 254 100 330 36 438 18 466 98 520 102 600 42 700 26 726 110 790 96 870 34 988 14 1014 92 1080 78 1200 20" />
+        </svg>
+
         <div className="grimoire">
           {t.skills.categories.map((cat, i) => (
             <div className="branch" key={cat.name}>
@@ -346,16 +391,7 @@ function Skills() {
   );
 }
 
-/* ---------- projects — pinned horizontal chapter select ---------- */
-
-const CRYSTAL_SIGIL = (
-  <svg className="quest__sigil" viewBox="0 0 200 200" aria-hidden="true">
-    <path d="M100 18 168 82 100 182 32 82Z" fill="rgba(111,227,255,0.05)" />
-    <path d="M100 18 168 82 100 182 32 82Z" fill="none" stroke="rgba(111,227,255,0.5)" strokeWidth="1.5" strokeLinejoin="round" />
-    <path d="M100 18v164M32 82h136M100 18 68 82l32 100M100 18l32 64-32 100" fill="none" stroke="rgba(111,227,255,0.28)" strokeWidth="1" />
-    <circle cx="100" cy="82" r="4" fill="#e6c489" />
-  </svg>
-);
+/* ---------- projects — pinned horizontal race calendar ---------- */
 
 function Quest({ item, index, labels, axes, chapterWord }) {
   const cover = projectImages[item.name];
@@ -370,12 +406,12 @@ function Quest({ item, index, labels, axes, chapterWord }) {
   return (
     <article className="quest" data-quest={index}>
       <div className="quest__visual">
-        <span className="quest__numeral" aria-hidden="true">{ROMAN[index]}</span>
+        <span className="quest__numeral" aria-hidden="true">{round(index)}</span>
         <figure className="quest__screen">
           {cover ? (
             <img src={cover} alt={`${item.name} — aperçu de l'interface`} loading="lazy" decoding="async" />
           ) : (
-            <span className="quest__empty">{CRYSTAL_SIGIL}</span>
+            <span className="quest__empty">{item.name}</span>
           )}
           <span className="quest__frame" aria-hidden="true" />
         </figure>
@@ -391,7 +427,7 @@ function Quest({ item, index, labels, axes, chapterWord }) {
 
       <div className="quest__body">
         <span className="quest__chapter">
-          {chapterWord} {ROMAN[index]} — {item.type} · {item.year}
+          {chapterWord} {round(index)} — {item.type} · {item.year}
         </span>
         <h3 className="quest__name">{item.name}</h3>
         <p className="quest__tagline">{item.tagline}</p>
@@ -470,7 +506,7 @@ function Quests() {
         <ol className="quests__rail" aria-hidden="true">
           {p.items.map((item, i) => (
             <li className="quests__pip" key={item.name} data-pip={i}>
-              <span>{ROMAN[i]}</span>
+              <span>{round(i)}</span>
             </li>
           ))}
         </ol>
@@ -486,9 +522,16 @@ function Contact() {
   return (
     <section id="contact" className="section" aria-labelledby="contact-title">
       <div className="section__inner">
+        <img className="contact__photo" src={contactPhoto} width="1086" height="1159" alt={t.contact.photo} loading="lazy" decoding="async" />
         <span className="eyebrow">{t.contact.eyebrow}</span>
         <h2 className="section-title section-title--xl" id="contact-title">{t.contact.title}</h2>
         <p className="section-lead" data-reveal>{t.contact.subtitle}</p>
+
+        <div className="radio" aria-hidden="true">
+          {Array.from({ length: 48 }, (_, i) => (
+            <i key={i} style={{ "--h": 0.25 + 0.75 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)), "--d": i % 7 }} />
+          ))}
+        </div>
 
         <div className="contact__grid">
           <a className="pane contact-card" href="mailto:elmehdijaouhar@gmail.com">
@@ -525,6 +568,7 @@ function Footer() {
       </div>
       <div className="footer__bottom">
         <span>© {new Date().getFullYear()} El Mehdi Jaouhar — Fès, Maroc</span>
+        {livery.team && <span>{t.footer.concept}</span>}
       </div>
     </footer>
   );
@@ -546,15 +590,6 @@ function App() {
       <span className="scroll-progress" id="scroll-progress" aria-hidden="true" />
 
       <div className="bg" aria-hidden="true">
-        <video
-          id="bgv"
-          className="bg__video"
-          muted
-          loop
-          playsInline
-          preload="none"
-          poster="/img/hero-islands.jpg"
-        />
         <div className="bg__veil" />
         <div className="bg__grain" />
       </div>

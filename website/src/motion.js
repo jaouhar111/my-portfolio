@@ -71,25 +71,6 @@ function setupAnchors(lenis) {
   });
 }
 
-/* ---------- background footage, loaded only once the intro is out of the way ---------- */
-
-function loadBackgroundVideo() {
-  const video = document.querySelector("#bgv");
-  if (!video || video.dataset.loaded) return;
-  video.dataset.loaded = "1";
-
-  // reduced motion keeps the still poster
-  if (reduced()) {
-    video.classList.add("is-ready");
-    return;
-  }
-
-  video.src = "/bg.mp4";
-  video.load();
-  video.play().catch(() => {});
-  video.classList.add("is-ready");
-}
-
 /* ---------- nav: condense, auto-hide on scroll down, progress bar ---------- */
 
 function setupNav() {
@@ -139,7 +120,7 @@ function revertSplits() {
   splits.length = 0;
 }
 
-/* ---------- intro: crystal → counter → curtain → hero ---------- */
+/* ---------- intro: five start lights → lights out → hero ---------- */
 
 function buildHeroTimeline() {
   const tl = gsap.timeline({ defaults: { ease: EASE } });
@@ -156,7 +137,8 @@ function buildHeroTimeline() {
     .fromTo(".hero__role", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, 0.8)
     .fromTo(".hero__subtitle", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, 0.9)
     .fromTo(".hero__actions .btn", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08 }, 1)
-    .fromTo(".scroll-cue", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.2);
+    .fromTo(".hero__figure", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4 }, 0.25)
+    .fromTo(".hero__panel", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 1 }, 1);
 
   return tl;
 }
@@ -171,7 +153,6 @@ function playIntro(lenis) {
     if (loader) loader.style.display = "none";
     document.body.classList.remove("is-loading");
     introPlayed = true;
-    loadBackgroundVideo();
     return hero;
   }
 
@@ -191,12 +172,7 @@ function playIntro(lenis) {
     },
   });
 
-  tl.fromTo(
-    ".loader__crystal",
-    { opacity: 0, scale: 0.7, rotate: -12 },
-    { opacity: 1, scale: 1, rotate: 0, duration: 1.2, ease: EASE },
-    0,
-  )
+  tl.to(".loader__light", { "--on": 1, duration: 0.05, stagger: 0.3 }, 0.2)
     .to(
       counter,
       {
@@ -210,7 +186,7 @@ function playIntro(lenis) {
       0.15,
     )
     .to("#loader-fill", { scaleX: 1, duration: 1.5, ease: "power2.inOut" }, 0.15)
-    .to(".loader__crystal", { scale: 1.35, opacity: 0, duration: 0.7, ease: "power3.in" }, 1.6)
+    .to(".loader__light", { "--on": 0, duration: 0.05 }, 1.85)
     .to(".loader__inner", { yPercent: -120, opacity: 0, duration: 0.7, ease: "power3.in" }, 1.7)
     .to(
       "#loader",
@@ -218,7 +194,6 @@ function playIntro(lenis) {
         yPercent: -100,
         duration: 1.2,
         ease: "expo.inOut",
-        onStart: loadBackgroundVideo,
         onComplete: () => {
           loader.style.display = "none";
         },
@@ -237,25 +212,17 @@ function setupHeroScroll() {
   const hero = document.querySelector("#accueil");
   if (!hero) return;
 
-  gsap.to(".hero__banner", {
-    yPercent: -20,
-    opacity: 0,
-    ease: "none",
-    scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
-  });
+  const drift = (target, vars) =>
+    gsap.to(target, {
+      ...vars,
+      ease: "none",
+      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
+    });
 
-  gsap.to(".bg__video", {
-    scale: 1.16,
-    ease: "none",
-    scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
-  });
-
-  gsap.to(".scroll-cue", {
-    opacity: 0,
-    y: 20,
-    ease: "none",
-    scrollTrigger: { trigger: hero, start: "top top", end: "35% top", scrub: true },
-  });
+  // Children only: the hero timeline already animates the containers.
+  drift(".hero__title", { yPercent: 35 });
+  drift(".hero__ghost", { yPercent: -25 });
+  drift(".pilot", { yPercent: 8 });
 }
 
 /* ---------- generic section reveals ---------- */
@@ -353,17 +320,30 @@ function setupRoadmap() {
       );
   });
 
-  // slow drift of the map artwork behind the cards (a CSS var, because the
-  // artwork lives on #formation::before and pseudo-elements can't be tweened)
-  gsap.fromTo(
-    section,
-    { "--map-y": "38%" },
-    {
-      "--map-y": "62%",
-      ease: "none",
-      scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: true },
+  // the car laps the circuit as the steps scroll by
+  const trace = document.querySelector("#circuit-trace");
+  const car = document.querySelector("#circuit-car");
+  if (!trace || !car) return;
+
+  const turns = gsap.utils.toArray(".circuit__turn");
+  const length = trace.getTotalLength();
+  const lap = { progress: 0 };
+  gsap.set(trace, { strokeDasharray: length, strokeDashoffset: length });
+
+  gsap.to(lap, {
+    progress: 1,
+    ease: "none",
+    scrollTrigger: { trigger: ".road", start: "top 70%", end: "bottom 65%", scrub: 0.6 },
+    onUpdate: () => {
+      const { x, y } = trace.getPointAtLength(length * lap.progress);
+      car.setAttribute("cx", x);
+      car.setAttribute("cy", y);
+      trace.style.strokeDashoffset = length * (1 - lap.progress);
+      turns.forEach((turn, i) =>
+        turn.classList.toggle("is-passed", lap.progress >= (i + 0.5) / turns.length),
+      );
     },
-  );
+  });
 }
 
 /* ---------- skills ---------- */
@@ -371,6 +351,17 @@ function setupRoadmap() {
 function setupSkills() {
   const section = document.querySelector("#competences");
   if (!section) return;
+
+  gsap.fromTo(
+    ".telemetry__trace, .telemetry__ghost",
+    { strokeDashoffset: 1 },
+    {
+      strokeDashoffset: 0,
+      ease: "none",
+      stagger: 0.1,
+      scrollTrigger: { trigger: ".telemetry", start: "top 90%", end: "top 35%", scrub: 0.5 },
+    },
+  );
 
   gsap.fromTo(
     ".branch__core",
@@ -614,7 +605,7 @@ function setupCursor() {
 /* Everything `.js-motion` pre-hides, so a reduced-motion visitor still gets a
    complete page. */
 const PREHIDDEN =
-  ".section-title, [data-reveal], .hero__badge, .hero__title, .hero__rule, .hero__role, .hero__subtitle, .hero__actions .btn, .scroll-cue, .contact-card, .quest, .branch__core, .orb, .road__card, .road__marker, .footer__logo";
+  ".section-title, [data-reveal], .hero__badge, .hero__title, .hero__rule, .hero__role, .hero__subtitle, .hero__actions .btn, .hero__figure, .hero__panel, .contact-card, .quest, .branch__core, .orb, .road__card, .road__marker, .footer__logo";
 
 /* ---------- orchestrator ---------- */
 
@@ -641,7 +632,6 @@ export function setupMotion() {
         if (loader) loader.style.display = "none";
         document.body.classList.remove("is-loading");
         introPlayed = true;
-        loadBackgroundVideo();
         setupMarquee();
         return;
       }
@@ -672,7 +662,6 @@ export function setupMotion() {
       document.body.classList.remove("is-loading");
       const loader = document.querySelector("#loader");
       if (loader) loader.style.display = "none";
-      loadBackgroundVideo();
     }
   };
 

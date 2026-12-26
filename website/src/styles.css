@@ -1,11 +1,6 @@
 /* ==========================================================================
-   Crystal Archive — one art direction, applied everywhere.
-
-   Recurring devices:
-     .pane      the translucent menu window (border + inner highlight + ticks)
-     .eyebrow   engraved small caps with a crystal tick
-     gauges     ATB-style bars for anything quantified
-     hairlines  1px gold/crystal rules that separate rather than box
+   Silver Arrow — one art direction, applied everywhere.
+   Tokens live in index.css; the hero, circuit, telemetry and radio in race.css.
    ========================================================================== */
 
 /* ---------- background stack ---------- */
@@ -15,32 +10,15 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(130% 90% at 50% -10%, #16203f 0%, #070a15 55%, #05060d 100%);
+  background: radial-gradient(130% 90% at 50% -10%, #23282b 0%, #0a0c0d 55%, #060708 100%);
 }
 
-.bg__video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.bg__video.is-ready {
-  opacity: 0.55;
-  transition: opacity 1.6s ease;
-}
-
-/* Deep blue duotone over the footage so it reads as one palette rather than
-   as a stock clip sitting behind the design. */
 .bg__veil {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 80% at 50% 0%, rgba(20, 40, 90, 0.35) 0%, rgba(5, 6, 13, 0.2) 45%, rgba(5, 6, 13, 0.9) 100%),
-    linear-gradient(180deg, rgba(5, 6, 13, 0.45) 0%, rgba(5, 6, 13, 0.72) 55%, #05060d 100%);
+    radial-gradient(120% 80% at 50% 0%, rgba(40, 48, 52, 0.35) 0%, rgba(6, 7, 8, 0.2) 45%, rgba(6, 7, 8, 0.9) 100%),
+    linear-gradient(180deg, rgba(6, 7, 8, 0.45) 0%, rgba(6, 7, 8, 0.72) 55%, #060708 100%);
 }
 
 .bg__grain {
@@ -86,8 +64,8 @@
   height: 9px;
   flex: none;
   background: var(--crystal);
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  box-shadow: 0 0 10px rgba(111, 227, 255, 0.8);
+  clip-path: polygon(35% 0, 100% 0, 65% 100%, 0 100%);
+  box-shadow: 0 0 10px rgba(0, 210, 190, 0.8);
 }
 
 .section-title {
@@ -136,8 +114,8 @@
   position: absolute;
   inset: 3px;
   border-radius: 2px;
-  border-top: 1px solid rgba(190, 225, 255, 0.16);
-  border-left: 1px solid rgba(190, 225, 255, 0.08);
+  border-top: 1px solid rgba(220, 230, 232, 0.16);
+  border-left: 1px solid rgba(220, 230, 232, 0.08);
   pointer-events: none;
 }
 
@@ -181,14 +159,14 @@
 /* Fill sweeps up from the bottom on hover. Done with background-size rather
    than a pseudo-element so it never fights the button's own background. */
 .btn--crystal {
-  color: #04121a;
+  color: #001a17;
   background-color: var(--crystal);
-  background-image: linear-gradient(180deg, #f2fbff, #f2fbff);
+  background-image: linear-gradient(180deg, #f4f7f8, #f4f7f8);
   background-repeat: no-repeat;
   background-position: 50% 100%;
   background-size: 100% 0%;
   border-color: var(--crystal);
-  box-shadow: 0 0 34px rgba(111, 227, 255, 0.22);
+  box-shadow: 0 0 34px rgba(0, 210, 190, 0.22);
   transition: background-size 0.55s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease,
     border-color 0.35s ease, box-shadow 0.4s ease;
 }
@@ -196,7 +174,7 @@
 .btn--crystal:hover,
 .btn--crystal:focus-visible {
   background-size: 100% 100%;
-  box-shadow: 0 0 48px rgba(111, 227, 255, 0.4);
+  box-shadow: 0 0 48px rgba(0, 210, 190, 0.4);
 }
 
 .btn--crystal:hover svg {
@@ -207,7 +185,7 @@
   color: var(--ink);
   border-color: var(--line-strong);
   background-color: rgba(255, 255, 255, 0.02);
-  background-image: linear-gradient(180deg, rgba(111, 227, 255, 0.14), rgba(111, 227, 255, 0.14));
+  background-image: linear-gradient(180deg, rgba(0, 210, 190, 0.14), rgba(0, 210, 190, 0.14));
   background-repeat: no-repeat;
   background-position: 50% 100%;
   background-size: 100% 0%;
@@ -241,7 +219,7 @@
 }
 
 .nav.is-scrolled {
-  background: rgba(5, 7, 15, 0.72);
+  background: rgba(6, 7, 8, 0.72);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   border-bottom-color: var(--line);
@@ -405,7 +383,7 @@
     justify-content: center;
     gap: 1.8rem;
     padding: 2rem clamp(1.5rem, 8vw, 2.5rem);
-    background: linear-gradient(160deg, #101833 0%, #05060d 100%);
+    background: linear-gradient(160deg, #1a1e20 0%, #060708 100%);
     border-left: 1px solid var(--pane-border);
     transform: translateX(100%);
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -431,7 +409,7 @@
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(3, 5, 12, 0.7);
+    background: rgba(4, 5, 6, 0.7);
     backdrop-filter: blur(3px);
     opacity: 0;
     pointer-events: none;
@@ -445,137 +423,6 @@
   }
 }
 
-/* ---------- hero ---------- */
-
-#accueil {
-  position: relative;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: calc(var(--nav-h) + 3rem) clamp(1.5rem, 7vw, 6rem) clamp(4rem, 10vh, 7rem);
-}
-
-.hero__banner {
-  position: relative;
-  z-index: 1;
-  max-width: 62rem;
-}
-
-.hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--ink);
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
-  padding: 0.45rem 1rem;
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  margin-bottom: 1.8rem;
-}
-
-.hero__badge i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
-  animation: breathe 2.4s ease-in-out infinite;
-}
-
-@keyframes breathe {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2); }
-  50% { opacity: 0.55; box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
-}
-
-.hero__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(3.2rem, 12.5vw, 11rem);
-  line-height: 0.9;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
-}
-
-.hero__line {
-  display: block;
-  background: linear-gradient(175deg, #ffffff 0%, #d6e6ff 42%, #7fb6d8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero__line--accent {
-  background: linear-gradient(175deg, #ffeec7 0%, var(--gold) 45%, var(--gold-deep) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-left: clamp(1rem, 6vw, 5rem);
-}
-
-.hero__rule {
-  width: min(100%, 30rem);
-  height: 1px;
-  margin: 2rem 0 1.4rem;
-  background: linear-gradient(90deg, var(--gold), rgba(230, 196, 137, 0));
-}
-
-.hero__role {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
-  color: var(--crystal);
-  letter-spacing: 0.02em;
-}
-
-.hero__subtitle {
-  margin-top: 0.9rem;
-  max-width: 50ch;
-  font-size: 1rem;
-  color: var(--ink-dim);
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2.4rem;
-}
-
-.scroll-cue {
-  position: absolute;
-  bottom: clamp(2rem, 5vh, 3rem);
-  right: clamp(1.5rem, 7vw, 6rem);
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  font-size: 0.62rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.scroll-cue__line {
-  width: 46px;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(111, 227, 255, 0.9), transparent);
-  animation: scrollcue 2s ease-in-out infinite;
-  transform-origin: left center;
-}
-
-@keyframes scrollcue {
-  0%, 100% { transform: scaleX(0.4); opacity: 0.45; }
-  50% { transform: scaleX(1); opacity: 1; }
-}
-
 /* ---------- marquee ---------- */
 
 .marquee {
@@ -584,7 +431,7 @@
   overflow: hidden;
   padding: clamp(0.9rem, 2vw, 1.3rem) 0;
   border-block: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(12, 18, 38, 0.9), rgba(5, 6, 13, 0.9));
+  background: linear-gradient(180deg, rgba(20, 23, 25, 0.9), rgba(6, 7, 8, 0.9));
 }
 
 .marquee__track {
@@ -621,29 +468,7 @@
 /* ---------- journey ---------- */
 
 #formation {
-  overflow: hidden;
-  --map-y: 50%;
-}
-
-/* The world-map artwork sits far back, pushed into the palette by a blue
-   multiply veil so it reads as parchment under glass, not as a bright sticker. */
-#formation::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("/img/roadmap-map.webp");
-  background-size: cover;
-  background-position: 50% var(--map-y);
-  opacity: 0.16;
-  filter: saturate(0.35) contrast(1.1) brightness(0.65);
-  mix-blend-mode: luminosity;
-}
-
-#formation::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #05060d 0%, rgba(5, 6, 13, 0.55) 22%, rgba(5, 6, 13, 0.6) 78%, #05060d 100%);
+  overflow: clip;
 }
 
 #formation .section__inner {
@@ -671,7 +496,7 @@
   bottom: 0.9rem;
   left: calc(clamp(2rem, 4vw, 2.6rem) / 2 - 1px);
   width: 1px;
-  background: linear-gradient(180deg, var(--crystal), rgba(111, 227, 255, 0.08));
+  background: linear-gradient(180deg, var(--crystal), rgba(0, 210, 190, 0.08));
   transform-origin: top center;
 }
 
@@ -694,25 +519,11 @@
   transform: translateX(calc(-1 * clamp(2rem, 4vw, 2.6rem) / 2 + 0.75rem));
 }
 
-.road__marker svg {
-  width: 100%;
-  height: 100%;
-  fill: #0a1020;
-  stroke: var(--crystal);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-
-.road__node.is-current .road__marker svg {
-  fill: var(--crystal);
-  filter: drop-shadow(0 0 10px rgba(111, 227, 255, 0.75));
-}
-
 .road__pulse {
   position: absolute;
   inset: -6px;
   border: 1px solid var(--crystal);
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  clip-path: polygon(35% 0, 100% 0, 65% 100%, 0 100%);
   animation: pulse 2.4s ease-out infinite;
 }
 
@@ -732,7 +543,7 @@
 }
 
 .road__node.is-current .road__card {
-  border-color: rgba(111, 227, 255, 0.5);
+  border-color: rgba(0, 210, 190, 0.5);
 }
 
 .road__level {
@@ -778,7 +589,7 @@
 /* ---------- skills ---------- */
 
 #competences {
-  background: linear-gradient(180deg, rgba(5, 6, 13, 0) 0%, rgba(10, 15, 32, 0.7) 50%, rgba(5, 6, 13, 0) 100%);
+  background: linear-gradient(180deg, rgba(6, 7, 8, 0) 0%, rgba(17, 20, 22, 0.7) 50%, rgba(6, 7, 8, 0) 100%);
 }
 
 .grimoire {
@@ -804,8 +615,8 @@
   display: grid;
   place-items: center;
   color: var(--crystal);
-  background: radial-gradient(circle at 35% 28%, rgba(111, 227, 255, 0.22), rgba(10, 20, 42, 0.9));
-  border: 1px solid rgba(111, 227, 255, 0.34);
+  background: radial-gradient(circle at 35% 28%, rgba(0, 210, 190, 0.22), rgba(15, 18, 20, 0.9));
+  border: 1px solid rgba(0, 210, 190, 0.34);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 
@@ -839,7 +650,7 @@
   bottom: 0.4rem;
   left: 0.28rem;
   width: 1px;
-  background: linear-gradient(180deg, rgba(111, 227, 255, 0.45), rgba(111, 227, 255, 0.04));
+  background: linear-gradient(180deg, rgba(0, 210, 190, 0.45), rgba(0, 210, 190, 0.04));
 }
 
 .orb {
@@ -854,7 +665,7 @@
   width: 0.5rem;
   height: 0.5rem;
   background: var(--crystal);
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  clip-path: polygon(35% 0, 100% 0, 65% 100%, 0 100%);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
 
@@ -866,7 +677,7 @@
 
 .orb:hover .orb__gem {
   transform: scale(1.7) rotate(90deg);
-  box-shadow: 0 0 14px rgba(111, 227, 255, 0.9);
+  box-shadow: 0 0 14px rgba(0, 210, 190, 0.9);
 }
 
 .orb:hover .orb__label {
@@ -946,7 +757,7 @@
   font-size: clamp(3rem, 8vw, 7rem);
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(230, 196, 137, 0.55);
+  -webkit-text-stroke: 1px rgba(200, 208, 212, 0.55);
   pointer-events: none;
 }
 
@@ -956,9 +767,9 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 3px;
-  background: linear-gradient(150deg, #0d1730, #060912);
+  background: linear-gradient(150deg, #1a1e20, #090a0b);
   border: 1px solid var(--pane-border);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(111, 227, 255, 0.06);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(0, 210, 190, 0.06);
   display: grid;
   place-items: center;
   transform-style: preserve-3d;
@@ -981,7 +792,7 @@
 .quest__frame {
   position: absolute;
   inset: 8px;
-  border: 1px solid rgba(190, 225, 255, 0.14);
+  border: 1px solid rgba(220, 230, 232, 0.14);
   border-radius: 2px;
   pointer-events: none;
 }
@@ -1015,18 +826,7 @@
   place-items: center;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at 50% 45%, rgba(111, 227, 255, 0.09), transparent 65%);
-}
-
-.quest__sigil {
-  width: min(52%, 190px);
-  height: auto;
-  animation: hover-float 6s ease-in-out infinite;
-}
-
-@keyframes hover-float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(3deg); }
+  background: radial-gradient(circle at 50% 45%, rgba(0, 210, 190, 0.09), transparent 65%);
 }
 
 .quest__metrics {
@@ -1044,7 +844,7 @@
 .quest__metrics li {
   padding: clamp(0.6rem, 1.6vh, 0.9rem) 0.7rem;
   text-align: center;
-  background: rgba(8, 12, 26, 0.85);
+  background: rgba(13, 15, 17, 0.85);
 }
 
 .quest__metrics b {
@@ -1165,7 +965,7 @@
   transform: scaleX(0);
   transform-origin: left center;
   background: linear-gradient(90deg, var(--crystal-deep), var(--crystal));
-  box-shadow: 0 0 12px rgba(111, 227, 255, 0.6);
+  box-shadow: 0 0 12px rgba(0, 210, 190, 0.6);
 }
 
 .quest__stack {
@@ -1286,7 +1086,7 @@
   }
 
   .quests__pip.is-active {
-    color: #04121a;
+    color: #001a17;
     background: var(--crystal);
     border-color: var(--crystal);
   }
@@ -1323,7 +1123,7 @@
 /* ---------- contact ---------- */
 
 #contact {
-  background: linear-gradient(180deg, rgba(5, 6, 13, 0) 0%, rgba(13, 20, 44, 0.55) 100%);
+  background: linear-gradient(180deg, rgba(6, 7, 8, 0) 0%, rgba(20, 24, 26, 0.55) 100%);
 }
 
 .contact__grid {
@@ -1391,7 +1191,7 @@ a.contact-card:hover {
   z-index: 10;
   padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 6vw, 4rem) 2rem;
   border-top: 1px solid var(--line);
-  background: #04050b;
+  background: #040505;
 }
 
 .footer__inner,
@@ -1442,7 +1242,8 @@ a.contact-card:hover {
 .js-motion .hero__role,
 .js-motion .hero__subtitle,
 .js-motion .hero__actions .btn,
-.js-motion .scroll-cue,
+.js-motion .hero__figure,
+.js-motion .hero__panel,
 .js-motion .contact-card,
 .js-motion .quest,
 .js-motion .branch__core,
@@ -1480,44 +1281,13 @@ body.is-loading {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: radial-gradient(120% 90% at 50% 40%, #0e1730 0%, #05060d 70%);
+  background: radial-gradient(120% 90% at 50% 40%, #16191b 0%, #060708 70%);
   color: var(--ink);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: clamp(1.5rem, 6vw, 4rem);
   will-change: transform;
-}
-
-.loader__crystal {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: clamp(90px, 16vw, 150px);
-  transform: translate(-50%, -60%);
-}
-
-.loader__crystal svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.loader__facet {
-  fill: rgba(111, 227, 255, 0.08);
-}
-
-.loader__edge {
-  fill: none;
-  stroke: var(--crystal);
-  stroke-width: 1.4;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 8px rgba(111, 227, 255, 0.6));
-}
-
-.loader__edge--thin {
-  stroke-width: 0.8;
-  opacity: 0.5;
 }
 
 .loader__inner {
@@ -1596,7 +1366,7 @@ body.is-loading {
   height: 5px;
   margin: -2.5px 0 0 -2.5px;
   background: var(--crystal);
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  clip-path: polygon(35% 0, 100% 0, 65% 100%, 0 100%);
 }
 
 .cursor__ring {
@@ -1605,7 +1375,7 @@ body.is-loading {
   margin: -18px 0 0 -18px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(111, 227, 255, 0.55);
+  border: 1px solid rgba(0, 210, 190, 0.55);
   border-radius: 50%;
   transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     margin 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease, border-color 0.35s ease;
@@ -1615,7 +1385,7 @@ body.is-loading {
   width: 64px;
   height: 64px;
   margin: -32px 0 0 -32px;
-  background: rgba(111, 227, 255, 0.1);
+  background: rgba(0, 210, 190, 0.1);
   border-color: var(--crystal);
 }
 
@@ -1631,7 +1401,7 @@ body.is-loading {
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.2em;
-  color: #04121a;
+  color: #001a17;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -1661,7 +1431,7 @@ html.has-custom-cursor button {
   gap: 3px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: rgba(8, 12, 26, 0.8);
+  background: rgba(13, 15, 17, 0.8);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   cursor: pointer;
@@ -1698,7 +1468,6 @@ html.has-custom-cursor button {
    ========================================================================== */
 
 @media (max-width: 640px) {
-  .hero__line--accent { padding-left: 0; }
   .footer__bottom { flex-direction: column; align-items: flex-start; }
   .quest__metrics { grid-template-columns: 1fr; }
   .gauge { grid-template-columns: 5rem 1fr; }
@@ -1722,7 +1491,8 @@ html.has-custom-cursor button {
   .js-motion .hero__role,
   .js-motion .hero__subtitle,
   .js-motion .hero__actions .btn,
-  .js-motion .scroll-cue,
+  .js-motion .hero__figure,
+.js-motion .hero__panel,
   .js-motion .contact-card,
   .js-motion .quest,
   .js-motion .branch__core,
