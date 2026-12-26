@@ -15,3 +15,5 @@ export const pilotImages = {
 };
 
 export const contactPhoto = "/img/pilot/paddock.webp";
+export const garagePhoto = "/img/pilot/garage.webp";
+export const portraitPhoto = "/img/pilot/portrait.webp";

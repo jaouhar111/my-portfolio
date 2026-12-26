@@ -1,27 +1,21 @@
-/* Effort split per project (back-end / front-end / architecture / motion).
-   Language-independent, so it lives with the images rather than being repeated
-   three times below. Values are a deliberate characterisation of where the work
-   went, not a benchmark. */
-export const projectEffort = {
-  // No server: the catalog is generated once by a Node script and shipped as
-  // static JSON, so the back-end share covers the transform pipeline only.
-  "PADDOCK///CO": [30, 100, 70, 90],
-  "Sin'Ka": [95, 85, 90, 40],
-  DentalCare: [95, 75, 80, 30],
-  "Fides Project": [25, 90, 40, 100],
-  // Inferred from the deployed app only (no repository): a Next.js front end on
-  // a third-party API, so the back-end share covers data fetching alone.
-  Bobine: [35, 100, 55, 60],
-};
-
 export const translations = {
   fr: {
     meta: {
       skip: "Aller au contenu",
       menu: "Menu",
       close: "Fermer",
-      soundOn: "Couper l'ambiance",
-      soundOff: "Activer l'ambiance",
+      radioPlay: "Écouter la radio",
+      radioStop: "Couper",
+    },
+    garage: {
+      title: "Du garage à la piste.",
+      text: "Je prends un projet au premier croquis et je le mène jusqu'à la mise en ligne : le serveur, la base de données, l'interface, et le détail qui fait la différence.",
+      photo: "El Mehdi Jaouhar en combinaison de pilote, casque à la main, à côté d'une Formule 1 dans un garage",
+      facts: [
+        { label: "Développeur depuis", value: "2021" },
+        { label: "Projets en ligne", value: "5" },
+        { label: "Langues parlées", value: "3" },
+      ],
     },
     nav: { formation: "Parcours", competences: "Compétences", projets: "Projets", contact: "Contact" },
     hero: {
@@ -30,46 +24,22 @@ export const translations = {
       subtitle:
         "Du cadrage technique au déploiement : modules applicatifs, API REST, bases SQL Server et développement augmenté par l'IA.",
       cta1: "Me contacter",
-      cta2: "Voir le parcours",
+      cta2: "Voir les projets",
       portrait: "Portrait d'El Mehdi Jaouhar en pilote, casque numéro 11",
     },
     roadmap: {
-      eyebrow: "Parcours",
-      title: "Le tour du circuit",
-      youAreHere: "En piste",
+      title: "Parcours",
+      photo: "Portrait d'El Mehdi Jaouhar en combinaison de pilote dans une salle technique",
       steps: [
-        {
-          level: "Virage 1",
-          period: "2016 – 2018",
-          title: "Technicien Spécialisé — Développement Informatique",
-          org: "ISTA Hay Al Adarissa, Fès",
-        },
-        {
-          level: "Virage 2",
-          period: "2019 – 2020",
-          title: "Licence professionnelle — Génie Logiciel & Multimédia",
-          org: "Faculté des Sciences de Fès",
-        },
-        {
-          level: "Virage 3",
-          period: "2022 – 2024",
-          title: "Master — Ingénierie Full Stack & Management Digital",
-          org: "ENSA Fès",
-        },
-        {
-          level: "Virage 4",
-          period: "Mars 2024 — aujourd'hui",
-          title: "Développeur Full Stack — Atrebo",
-          org: "Fès, Maroc · plateforme télécom",
-          current: true,
-        },
+        { period: "Mars 2024 à aujourd'hui", title: "Développeur Full Stack, Atrebo", org: "Fès, Maroc. Plateforme télécom.", current: true },
+        { period: "2021 à 2024", title: "Développeur informatique, Convotis", org: "Fès, Maroc. Applications internes, back-end et front-end." },
+        { period: "2022 à 2024", title: "Master Ingénierie Full Stack & Management Digital", org: "ENSA Fès" },
+        { period: "2019 à 2020", title: "Licence professionnelle Génie Logiciel & Multimédia", org: "Faculté des Sciences de Fès" },
+        { period: "2016 à 2018", title: "Technicien Spécialisé en Développement Informatique", org: "ISTA Hay Al Adarissa, Fès" },
       ],
-      footnote:
-        "En parallèle du Master : développeur informatique chez Convotis (Fès, Maroc), avril 2021 – mars 2024 — développement et maintenance d'applications internes, back-end et front-end.",
     },
     skills: {
-      eyebrow: "Télémétrie",
-      title: "La stack",
+      title: "Compétences",
       categories: [
         { name: "Back-end", items: ["C#", "ASP.NET Core", ".NET", "Entity Framework Core", "Web API / REST", "LINQ"] },
         { name: "Front-end", items: ["Angular", "TypeScript", "RxJS", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"] },
@@ -81,22 +51,13 @@ export const translations = {
       languages: "Langues : Arabe (natif) · Français (courant) · Anglais (intermédiaire)",
     },
     projects: {
-      eyebrow: "Projets",
-      title: "Cinq Grands Prix disputés",
-      hint: "Défilez pour parcourir",
-      chapter: "Manche",
+      title: "Cinq projets, tous en ligne",
       labels: {
-        context: "Contexte",
         challenge: "Défi",
-        solution: "Approche",
+        solution: "Comment c'est fait",
         result: "Résultat",
-        stack: "Stack",
-        effort: "Répartition de l'effort",
         visit: "Voir le site",
-        private: "Code privé",
-        role: "Rôle",
       },
-      effortAxes: ["Back-end", "Front-end", "Architecture", "Motion"],
       items: [
         {
           name: "PADDOCK///CO",
@@ -211,7 +172,6 @@ export const translations = {
       ],
     },
     contact: {
-      eyebrow: "Radio du stand",
       title: "Discutons de votre projet.",
       photo: "El Mehdi Jaouhar adossé à une Mercedes noire, de nuit",
       subtitle: "Disponible immédiatement pour une nouvelle mission.",
@@ -232,8 +192,18 @@ export const translations = {
       skip: "Skip to content",
       menu: "Menu",
       close: "Close",
-      soundOn: "Mute ambience",
-      soundOff: "Play ambience",
+      radioPlay: "Play team radio",
+      radioStop: "Stop",
+    },
+    garage: {
+      title: "From the garage to the track.",
+      text: "I take a project from the first sketch to the day it goes live: the server, the database, the interface, and the detail that makes the difference.",
+      photo: "El Mehdi Jaouhar in a racing suit, helmet in hand, beside a Formula 1 car in a garage",
+      facts: [
+        { label: "Developer since", value: "2021" },
+        { label: "Projects online", value: "5" },
+        { label: "Languages spoken", value: "3" },
+      ],
     },
     nav: { formation: "Journey", competences: "Skills", projets: "Projects", contact: "Contact" },
     hero: {
@@ -242,46 +212,22 @@ export const translations = {
       subtitle:
         "From technical scoping to deployment: application modules, REST APIs, SQL Server databases and AI-augmented development.",
       cta1: "Get in touch",
-      cta2: "See the journey",
+      cta2: "See the projects",
       portrait: "Portrait of El Mehdi Jaouhar as a racing driver, helmet number 11",
     },
     roadmap: {
-      eyebrow: "Journey",
-      title: "The lap so far",
-      youAreHere: "On track",
+      title: "Career",
+      photo: "Portrait of El Mehdi Jaouhar in a racing suit in a server room",
       steps: [
-        {
-          level: "Turn 1",
-          period: "2016 – 2018",
-          title: "Specialized Technician — Software Development",
-          org: "ISTA Hay Al Adarissa, Fès",
-        },
-        {
-          level: "Turn 2",
-          period: "2019 – 2020",
-          title: "Professional Bachelor's — Software Engineering & Multimedia",
-          org: "Faculty of Sciences, Fès",
-        },
-        {
-          level: "Turn 3",
-          period: "2022 – 2024",
-          title: "Master's — Full Stack Engineering & Digital Management",
-          org: "ENSA Fès",
-        },
-        {
-          level: "Turn 4",
-          period: "March 2024 — present",
-          title: "Full Stack Developer — Atrebo",
-          org: "Fès, Morocco · telecom platform",
-          current: true,
-        },
+        { period: "March 2024 to today", title: "Full Stack Developer, Atrebo", org: "Fez, Morocco. Telecom platform.", current: true },
+        { period: "2021 to 2024", title: "Software Developer, Convotis", org: "Fez, Morocco. Internal applications, back-end and front-end." },
+        { period: "2022 to 2024", title: "Master's in Full Stack Engineering & Digital Management", org: "ENSA Fez" },
+        { period: "2019 to 2020", title: "Professional Bachelor's in Software Engineering & Multimedia", org: "Faculty of Sciences, Fez" },
+        { period: "2016 to 2018", title: "Specialized Technician in Software Development", org: "ISTA Hay Al Adarissa, Fez" },
       ],
-      footnote:
-        "Alongside the Master's: software developer at Convotis (Fès, Morocco), April 2021 – March 2024 — building and maintaining internal back-end and front-end applications.",
     },
     skills: {
-      eyebrow: "Telemetry",
-      title: "The stack",
+      title: "Skills",
       categories: [
         { name: "Back-end", items: ["C#", "ASP.NET Core", ".NET", "Entity Framework Core", "Web API / REST", "LINQ"] },
         { name: "Front-end", items: ["Angular", "TypeScript", "RxJS", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"] },
@@ -293,22 +239,13 @@ export const translations = {
       languages: "Languages: Arabic (native) · French (fluent) · English (intermediate)",
     },
     projects: {
-      eyebrow: "Projects",
-      title: "Five Grands Prix raced",
-      hint: "Scroll to browse",
-      chapter: "Round",
+      title: "Five projects, all live",
       labels: {
-        context: "Context",
         challenge: "Challenge",
-        solution: "Approach",
+        solution: "How it was built",
         result: "Outcome",
-        stack: "Stack",
-        effort: "Where the work went",
         visit: "Visit site",
-        private: "Private code",
-        role: "Role",
       },
-      effortAxes: ["Back-end", "Front-end", "Architecture", "Motion"],
       items: [
         {
           name: "PADDOCK///CO",
@@ -423,7 +360,6 @@ export const translations = {
       ],
     },
     contact: {
-      eyebrow: "Pit radio",
       title: "Let's talk about your project.",
       photo: "El Mehdi Jaouhar leaning on a black Mercedes at night",
       subtitle: "Available immediately for a new mission.",
@@ -444,8 +380,18 @@ export const translations = {
       skip: "Ir al contenido",
       menu: "Menú",
       close: "Cerrar",
-      soundOn: "Silenciar ambiente",
-      soundOff: "Activar ambiente",
+      radioPlay: "Escuchar la radio",
+      radioStop: "Parar",
+    },
+    garage: {
+      title: "Del garaje a la pista.",
+      text: "Llevo un proyecto desde el primer boceto hasta su puesta en línea: el servidor, la base de datos, la interfaz y el detalle que marca la diferencia.",
+      photo: "El Mehdi Jaouhar con mono de piloto y casco en mano, junto a un Fórmula 1 en un garaje",
+      facts: [
+        { label: "Desarrollador desde", value: "2021" },
+        { label: "Proyectos en línea", value: "5" },
+        { label: "Idiomas hablados", value: "3" },
+      ],
     },
     nav: { formation: "Trayectoria", competences: "Habilidades", projets: "Proyectos", contact: "Contacto" },
     hero: {
@@ -454,46 +400,22 @@ export const translations = {
       subtitle:
         "Del análisis técnico al despliegue: módulos de aplicación, APIs REST, bases SQL Server y desarrollo aumentado con IA.",
       cta1: "Contactar",
-      cta2: "Ver la trayectoria",
+      cta2: "Ver los proyectos",
       portrait: "Retrato de El Mehdi Jaouhar como piloto, casco número 11",
     },
     roadmap: {
-      eyebrow: "Trayectoria",
-      title: "La vuelta al circuito",
-      youAreHere: "En pista",
+      title: "Trayectoria",
+      photo: "Retrato de El Mehdi Jaouhar con mono de piloto en una sala técnica",
       steps: [
-        {
-          level: "Curva 1",
-          period: "2016 – 2018",
-          title: "Técnico Especializado — Desarrollo Informático",
-          org: "ISTA Hay Al Adarissa, Fez",
-        },
-        {
-          level: "Curva 2",
-          period: "2019 – 2020",
-          title: "Licenciatura profesional — Ingeniería de Software y Multimedia",
-          org: "Facultad de Ciencias de Fez",
-        },
-        {
-          level: "Curva 3",
-          period: "2022 – 2024",
-          title: "Máster — Ingeniería Full Stack y Gestión Digital",
-          org: "ENSA Fez",
-        },
-        {
-          level: "Curva 4",
-          period: "Marzo 2024 — actualidad",
-          title: "Desarrollador Full Stack — Atrebo",
-          org: "Fez, Marruecos · plataforma de telecomunicaciones",
-          current: true,
-        },
+        { period: "Marzo de 2024 a hoy", title: "Desarrollador Full Stack, Atrebo", org: "Fez, Marruecos. Plataforma de telecomunicaciones.", current: true },
+        { period: "2021 a 2024", title: "Desarrollador informático, Convotis", org: "Fez, Marruecos. Aplicaciones internas, back-end y front-end." },
+        { period: "2022 a 2024", title: "Máster en Ingeniería Full Stack y Gestión Digital", org: "ENSA Fez" },
+        { period: "2019 a 2020", title: "Licenciatura profesional en Ingeniería de Software y Multimedia", org: "Facultad de Ciencias de Fez" },
+        { period: "2016 a 2018", title: "Técnico Especializado en Desarrollo Informático", org: "ISTA Hay Al Adarissa, Fez" },
       ],
-      footnote:
-        "En paralelo al Máster: desarrollador informático en Convotis (Fez, Marruecos), abril 2021 – marzo 2024 — desarrollo y mantenimiento de aplicaciones internas, back-end y front-end.",
     },
     skills: {
-      eyebrow: "Telemetría",
-      title: "El stack",
+      title: "Habilidades",
       categories: [
         { name: "Back-end", items: ["C#", "ASP.NET Core", ".NET", "Entity Framework Core", "Web API / REST", "LINQ"] },
         { name: "Front-end", items: ["Angular", "TypeScript", "RxJS", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"] },
@@ -505,22 +427,13 @@ export const translations = {
       languages: "Idiomas: Árabe (nativo) · Francés (fluido) · Inglés (intermedio)",
     },
     projects: {
-      eyebrow: "Proyectos",
-      title: "Cinco Grandes Premios disputados",
-      hint: "Desliza para explorar",
-      chapter: "Ronda",
+      title: "Cinco proyectos, todos en línea",
       labels: {
-        context: "Contexto",
         challenge: "Desafío",
-        solution: "Enfoque",
+        solution: "Cómo está hecho",
         result: "Resultado",
-        stack: "Stack",
-        effort: "Reparto del esfuerzo",
         visit: "Ver el sitio",
-        private: "Código privado",
-        role: "Rol",
       },
-      effortAxes: ["Back-end", "Front-end", "Arquitectura", "Motion"],
       items: [
         {
           name: "PADDOCK///CO",
@@ -635,7 +548,6 @@ export const translations = {
       ],
     },
     contact: {
-      eyebrow: "Radio de boxes",
       title: "Hablemos de tu proyecto.",
       photo: "El Mehdi Jaouhar apoyado en un Mercedes negro, de noche",
       subtitle: "Disponible de inmediato para una nueva misión.",

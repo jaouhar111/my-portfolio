@@ -14,8 +14,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
    the teardown has to be complete — DOM listeners are tracked separately in
    `listeners` since gsap.context() does not know about them.
 
-   prefers-reduced-motion: reduce skips Lenis, the intro, the pinned horizontal
-   gallery and every decorative tween; the pre-hide opacity is cleared so the
+   prefers-reduced-motion: reduce skips Lenis, the intro and every decorative tween; the pre-hide opacity is cleared so the
    content stays fully readable.
    -------------------------------------------------------------------------- */
 
@@ -29,7 +28,6 @@ let introPlayed = false;
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const isTouch = () => window.matchMedia("(hover: none), (max-width: 768px)").matches;
-const canGoHorizontal = () => window.matchMedia("(min-width: 1025px)").matches && !reduced();
 
 function on(target, type, handler, opts) {
   target.addEventListener(type, handler, opts);
@@ -268,226 +266,36 @@ function setupReveals() {
   });
 }
 
-/* ---------- marquee band, driven by scroll velocity ---------- */
+/* ---------- garage: the lights come on as the camera steps back ---------- */
 
-function setupMarquee() {
-  const track = document.querySelector("#marquee-track");
-  if (!track) return;
-
-  const tween = gsap.to(track, { xPercent: -50, duration: 32, ease: "none", repeat: -1 });
-  if (reduced()) {
-    tween.pause();
-    return;
-  }
-
-  ScrollTrigger.create({
-    onUpdate: (self) => {
-      const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 900, 5);
-      tween.timeScale(self.direction * boost);
-    },
-  });
-}
-
-/* ---------- journey ---------- */
-
-function setupRoadmap() {
-  const section = document.querySelector("#formation");
+function setupGarage() {
+  const section = document.querySelector(".garage");
   if (!section) return;
 
+  const scrollTrigger = { trigger: section, start: "top 70%", end: "bottom bottom", scrub: 0.4 };
+  gsap.fromTo(".garage__photo", { scale: 1.22 }, { scale: 1, ease: "none", scrollTrigger });
   gsap.fromTo(
-    ".road__line",
-    { scaleY: 0 },
-    {
-      scaleY: 1,
-      ease: "none",
-      scrollTrigger: { trigger: ".road", start: "top 80%", end: "bottom 78%", scrub: 0.6 },
-    },
+    ".garage__dark",
+    { opacity: 0.94 },
+    { opacity: 0, ease: "power2.in", scrollTrigger: { ...scrollTrigger, end: "top top" } },
   );
-
-  gsap.utils.toArray(".road__node").forEach((node) => {
-    gsap
-      .timeline({ scrollTrigger: { trigger: node, start: "top 88%" } })
-      .fromTo(
-        node.querySelector(".road__marker"),
-        { scale: 0, opacity: 0, rotate: -90 },
-        { scale: 1, opacity: 1, rotate: 0, duration: 0.7, ease: "back.out(1.8)" },
-      )
-      .fromTo(
-        node.querySelector(".road__card"),
-        { x: -40, opacity: 0 },
-        { x: 0, opacity: 1, duration: 1, ease: EASE },
-        "-=0.45",
-      );
-  });
-
-  // the car laps the circuit as the steps scroll by
-  const trace = document.querySelector("#circuit-trace");
-  const car = document.querySelector("#circuit-car");
-  if (!trace || !car) return;
-
-  const turns = gsap.utils.toArray(".circuit__turn");
-  const length = trace.getTotalLength();
-  const lap = { progress: 0 };
-  gsap.set(trace, { strokeDasharray: length, strokeDashoffset: length });
-
-  gsap.to(lap, {
-    progress: 1,
-    ease: "none",
-    scrollTrigger: { trigger: ".road", start: "top 70%", end: "bottom 65%", scrub: 0.6 },
-    onUpdate: () => {
-      const { x, y } = trace.getPointAtLength(length * lap.progress);
-      car.setAttribute("cx", x);
-      car.setAttribute("cy", y);
-      trace.style.strokeDashoffset = length * (1 - lap.progress);
-      turns.forEach((turn, i) =>
-        turn.classList.toggle("is-passed", lap.progress >= (i + 0.5) / turns.length),
-      );
-    },
-  });
 }
 
-/* ---------- skills ---------- */
+/* ---------- projects: each screenshot opens like a shutter ---------- */
 
-function setupSkills() {
-  const section = document.querySelector("#competences");
-  if (!section) return;
-
-  gsap.fromTo(
-    ".telemetry__trace, .telemetry__ghost",
-    { strokeDashoffset: 1 },
-    {
-      strokeDashoffset: 0,
-      ease: "none",
-      stagger: 0.1,
-      scrollTrigger: { trigger: ".telemetry", start: "top 90%", end: "top 35%", scrub: 0.5 },
-    },
-  );
-
-  gsap.fromTo(
-    ".branch__core",
-    { opacity: 0, y: 22, scale: 0.9 },
-    {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      duration: 0.8,
-      ease: "back.out(1.5)",
-      stagger: 0.08,
-      scrollTrigger: { trigger: section, start: "top 74%" },
-    },
-  );
-
-  gsap.utils.toArray(".branch").forEach((branch, i) => {
+function setupProjects() {
+  gsap.utils.toArray(".case").forEach((el) => {
+    const screen = el.querySelector(".case__screen");
     gsap.fromTo(
-      branch.querySelectorAll(".orb"),
-      { opacity: 0, x: -12 },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 0.6,
-        ease: EASE_SOFT,
-        stagger: 0.05,
-        delay: i * 0.05,
-        scrollTrigger: { trigger: section, start: "top 66%" },
-      },
+      screen,
+      { clipPath: "inset(12% 8% 12% 8%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: screen, start: "top 95%", end: "top 35%", scrub: 0.4 } },
     );
-  });
-}
-
-/* ---------- projects: pinned horizontal chapter select ---------- */
-
-function setupQuests() {
-  const viewport = document.querySelector("#quests-viewport");
-  const track = document.querySelector("#quests-track");
-  if (!viewport || !track) return;
-
-  const quests = gsap.utils.toArray(".quest");
-  const pips = gsap.utils.toArray(".quests__pip");
-  const horizontal = canGoHorizontal();
-  let container = null;
-
-  if (horizontal) {
-    const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-
-    container = gsap.to(track, {
-      x: () => -distance(),
-      ease: "none",
-      scrollTrigger: {
-        trigger: viewport,
-        start: "top top",
-        end: () => "+=" + distance(),
-        pin: true,
-        scrub: 1,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          const active = Math.round(self.progress * (quests.length - 1));
-          pips.forEach((pip, i) => pip.classList.toggle("is-active", i === active));
-        },
-      },
-    });
-  }
-
-  // One trigger factory for both layouts: horizontally the panels are driven by
-  // the pin tween (containerAnimation), vertically they behave like any section.
-  const triggerFor = (el) =>
-    horizontal
-      ? { trigger: el, containerAnimation: container, start: "left 82%" }
-      : { trigger: el, start: "top 82%" };
-
-  quests.forEach((quest) => {
     gsap.fromTo(
-      quest,
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 1.1, ease: EASE, scrollTrigger: triggerFor(quest) },
+      screen.querySelector("img"),
+      { scale: 1.14 },
+      { scale: 1, ease: "none", scrollTrigger: { trigger: screen, start: "top bottom", end: "bottom 60%", scrub: 0.4 } },
     );
-
-    gsap.fromTo(
-      quest.querySelectorAll(".gauge__fill"),
-      { scaleX: 0 },
-      {
-        scaleX: 1,
-        duration: 1.1,
-        ease: "power3.out",
-        stagger: 0.09,
-        scrollTrigger: triggerFor(quest),
-      },
-    );
-
-    // the screenshot drifts against the panel for depth
-    const screen = quest.querySelector(".quest__screen");
-    if (screen && horizontal) {
-      gsap.fromTo(
-        screen,
-        { xPercent: 6 },
-        {
-          xPercent: -6,
-          ease: "none",
-          scrollTrigger: { trigger: quest, containerAnimation: container, start: "left right", end: "right left", scrub: true },
-        },
-      );
-    }
-  });
-
-  if (!finePointer() || reduced()) return;
-
-  // pointer tilt on each screenshot
-  quests.forEach((quest) => {
-    const screen = quest.querySelector(".quest__screen");
-    if (!screen) return;
-    const rx = gsap.quickTo(screen, "rotationX", { duration: 0.6, ease: "power3" });
-    const ry = gsap.quickTo(screen, "rotationY", { duration: 0.6, ease: "power3" });
-    gsap.set(screen, { transformPerspective: 900 });
-
-    on(quest, "mousemove", (e) => {
-      const r = screen.getBoundingClientRect();
-      rx(gsap.utils.mapRange(0, r.height, 7, -7, e.clientY - r.top));
-      ry(gsap.utils.mapRange(0, r.width, -9, 9, e.clientX - r.left));
-    });
-    on(quest, "mouseleave", () => {
-      rx(0);
-      ry(0);
-    });
   });
 }
 
@@ -605,7 +413,7 @@ function setupCursor() {
 /* Everything `.js-motion` pre-hides, so a reduced-motion visitor still gets a
    complete page. */
 const PREHIDDEN =
-  ".section-title, [data-reveal], .hero__badge, .hero__title, .hero__rule, .hero__role, .hero__subtitle, .hero__actions .btn, .hero__figure, .hero__panel, .contact-card, .quest, .branch__core, .orb, .road__card, .road__marker, .footer__logo";
+  ".section-title, [data-reveal], .hero__badge, .hero__title, .hero__rule, .hero__role, .hero__subtitle, .hero__actions .btn, .hero__figure, .hero__panel, .contact-card, .footer__logo";
 
 /* ---------- orchestrator ---------- */
 
@@ -632,17 +440,14 @@ export function setupMotion() {
         if (loader) loader.style.display = "none";
         document.body.classList.remove("is-loading");
         introPlayed = true;
-        setupMarquee();
         return;
       }
 
       playIntro(lenis);
       setupHeroScroll();
       setupReveals();
-      setupMarquee();
-      setupRoadmap();
-      setupSkills();
-      setupQuests();
+      setupGarage();
+      setupProjects();
       setupContact();
       setupFooter();
       setupMagnetic();
